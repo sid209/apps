@@ -1,0 +1,239 @@
+/* ===== Simple Text-Only App Promo ===== */
+
+/* ===== Reset & base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #111827;
+  background: #ffffff;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ===== Links ===== */
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 36px 16px 24px;
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 8vw, 34px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #4b5563;
+  margin-bottom: 20px;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Online count indicator */
+.online-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #4b5563;
+  margin-top: 6px;
+}
+
+.online-count .dot {
+  width: 8px;
+  height: 8px;
+  background: #22c55e; /* green dot */
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 10px;
+  background: #FF8049;   /* orange accent */
+  color: #ffffff;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  min-height: 44px; /* comfortable tap target */
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn:hover {
+  filter: brightness(0.92);
+}
+
+/* ===== Install/Test button ===== */
+.install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #FF8049;          /* orange background */
+  color: #ffffff;
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  min-height: 42px; /* comfortable tap target */
+}
+
+.install:hover {
+  background: #E06F31;           /* slightly darker orange */
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+}
+
+.install:active {
+  transform: scale(0.96);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== App list (single inline sequence) ===== */
+.apps {
+  padding: 0 16px 56px;
+  display: flex;
+  flex-direction: column;   /* one block per row, stacked in sequence */
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.app-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.app-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+}
+
+.app-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.app-info {
+  flex: 1;
+  min-width: 0;            /* allow text to shrink on small screens */
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.app-info h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.app-info p.dev {
+  font-size: 11.5px;
+  color: #6b7280;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.app-info p.desc {
+  font-size: 12.5px;
+  color: #4b5563;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Stats line */
+.stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: #4b5563;
+}
+
+.stats .rating {
+  font-weight: 600;
+  color: #f59e0b; /* amber for stars */
+  white-space: nowrap;
+}
+
+.stats .testers {
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 420px) {
+  .app-card {
+    flex-wrap: wrap;
+  }
+
+  .app-info {
+    flex-basis: 100%;
+  }
+
+  .install {
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
+@media (min-width: 768px) {
+  .apps {
+    max-width: 680px;
+  }
+}

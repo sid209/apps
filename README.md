@@ -1,0 +1,34 @@
+# Simple HTML Promo Page
+
+A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
+
+## Features
+
+- Single-column, inline card sequence — one app per row, optimized for phones
+- Live "people online" counter with a pulsing indicator
+- Per-app star rating (out of 5) and tester count
+- Each "Test" button links directly to the app's Google Play Store listing
+- No build step and no external runtime dependencies
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page markup |
+| `style.css` | Styling and responsive layout |
+| `script.js` | Live counter, ratings, tester counts |
+| `app_links.txt` | Reference list of all Play Store links |
+
+## Local preview
+
+Open `index.html` in any browser, or serve it locally:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Live site
+
+<https://sid209.github.io/app-promo-page/>
