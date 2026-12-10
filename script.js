@@ -184,12 +184,17 @@
   });
 
   /* =======================================================
-     CATEGORY FILTER
+     CATEGORY FILTER + SEARCH
      ======================================================= */
   const chips = document.querySelectorAll('.chip');
   const groups = document.querySelectorAll('.category-group');
+  const searchInput = document.getElementById('app-search');
+  const searchClear = document.getElementById('search-clear');
+  const searchCount = document.getElementById('search-count');
 
   if (chips.length && groups.length) {
+    const filterState = { category: 'all', query: '' };
+
     // Fill in per-category app counts
     groups.forEach(group => {
       const count = group.querySelectorAll('.app-card').length;
@@ -214,9 +219,52 @@
       allChip.appendChild(badge);
     }
 
+    // Searchable text for each card (name + developer + description only)
+    const cardMeta = new Map();
+    document.querySelectorAll('.app-card').forEach(card => {
+      const parts = [
+        card.querySelector('h3'),
+        card.querySelector('.dev'),
+        card.querySelector('.desc'),
+      ].filter(Boolean).map(el => el.textContent);
+      cardMeta.set(card, parts.join(' ').toLowerCase());
+    });
+
+    const applyFilters = () => {
+      let visible = 0;
+
+      groups.forEach(group => {
+        const groupMatches = filterState.category === 'all' || group.dataset.category === filterState.category;
+        let groupVisible = 0;
+
+        group.querySelectorAll('.app-card').forEach(card => {
+          const haystack = cardMeta.get(card) || '';
+          const match = groupMatches && (!filterState.query || haystack.indexOf(filterState.query) !== -1);
+          card.hidden = !match;
+          if (match) {
+            groupVisible++;
+            // make sure cards hidden by the scroll animation are visible again
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }
+        });
+
+        group.hidden = groupVisible === 0;
+        visible += groupVisible;
+      });
+
+      if (searchCount) {
+        if (filterState.query) {
+          searchCount.textContent = visible + (visible === 1 ? ' app' : ' apps') + ' found';
+        } else {
+          searchCount.textContent = visible + (visible === 1 ? ' app' : ' apps');
+        }
+      }
+    };
+
     chips.forEach(chip => {
       chip.addEventListener('click', () => {
-        const filter = chip.dataset.filter;
+        filterState.category = chip.dataset.filter;
 
         chips.forEach(c => {
           const isActive = c === chip;
@@ -224,17 +272,61 @@
           c.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
 
-        groups.forEach(group => {
-          const show = filter === 'all' || group.dataset.category === filter;
-          group.hidden = !show;
-        });
-
-        // Reveal any cards that were hidden by the scroll animation
-        document.querySelectorAll('.category-group:not([hidden]) .app-card').forEach(el => {
-          el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
-        });
+        applyFilters();
       });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        filterState.query = searchInput.value.trim().toLowerCase();
+        if (searchClear) searchClear.hidden = !searchInput.value;
+        applyFilters();
+      });
+
+      // Quick clear button
+      if (searchClear) {
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          filterState.query = '';
+          searchClear.hidden = true;
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      // Clear the search with the keyboard's X / Escape
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          searchInput.value = '';
+          filterState.query = '';
+          if (searchClear) searchClear.hidden = true;
+          applyFilters();
+        }
+      });
+    }
+
+    applyFilters();
+  }
+
+  /* =======================================================
+     BACK TO TOP
+     ======================================================= */
+  const toTop = document.getElementById('to-top');
+  if (toTop) {
+    const toggleToTop = () => {
+      if (window.scrollY > 600) {
+        toTop.hidden = false;
+        requestAnimationFrame(() => toTop.classList.add('show'));
+      } else {
+        toTop.classList.remove('show');
+        setTimeout(() => { if (window.scrollY <= 600) toTop.hidden = true; }, 250);
+      }
+    };
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
 
