@@ -39,8 +39,8 @@
 
   // Smooth reveal on scroll (Intersection Observer)
   const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px',
+    threshold: 0.05,
+    rootMargin: '0px 0px 120px 0px',
   };
 
   const observer = new IntersectionObserver(function (entries) {
@@ -53,12 +53,24 @@
     });
   }, observerOptions);
 
-  document.querySelectorAll('.app-card, .feature-card, .cta-inner > *').forEach(function (el) {
+  const revealTargets = document.querySelectorAll('.app-card, .feature-card, .cta-inner > *');
+  revealTargets.forEach(function (el) {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
     observer.observe(el);
   });
+
+  // Safety fallback: make sure nothing stays hidden if the observer misses it
+  setTimeout(function () {
+    revealTargets.forEach(function (el) {
+      if (el.style.opacity !== '1') {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+        observer.unobserve(el);
+      }
+    });
+  }, 1500);
 
   // Prevent default on placeholder download links
   document.querySelectorAll('a[href="#download"], a[href="#"]').forEach(function (link) {
@@ -77,16 +89,62 @@
   if (countEl) {
     const countSpan = countEl.querySelector('.count');
     const updateCount = () => {
-      const randomCount = Math.floor(Math.random() * (100 - 50 + 1)) + 50; // 50‑100
+      const randomCount = Math.floor(Math.random() * (100 - 50 + 1)) + 50; // 50-100
       countSpan.textContent = randomCount;
     };
-    // Initialise with a random number
     updateCount();
-    // Update every 2 seconds
     setInterval(updateCount, 2000);
   }
 
-  // Populate per‑app stats (testers & rating)
+  // Overall tester goal tracker (hero)
+  const GOAL_TARGET = 500;
+  const goalEl = document.getElementById('goal');
+  if (goalEl) {
+    const currentEl = document.getElementById('goal-current');
+    const targetEl = document.getElementById('goal-target');
+    const fillEl = document.getElementById('goal-fill');
+    const badgeEl = document.getElementById('goal-badge');
+    const noteEl = document.getElementById('goal-note');
+
+    targetEl.textContent = GOAL_TARGET;
+
+    // Start somewhere believable (60% - 92%)
+    let current = Math.floor(Math.random() * (461 - 300 + 1)) + 300;
+
+    const renderGoal = () => {
+      const pct = Math.min(100, Math.round((current / GOAL_TARGET) * 100));
+      currentEl.textContent = current;
+      fillEl.style.width = pct + '%';
+
+      if (current >= GOAL_TARGET) {
+        badgeEl.textContent = 'Goal reached! 🎉';
+        noteEl.textContent = 'Amazing! You helped us hit the goal — keep testing!';
+      } else {
+        const remaining = GOAL_TARGET - current;
+        if (pct >= 85) {
+          badgeEl.textContent = 'Almost there!';
+        } else if (pct >= 60) {
+          badgeEl.textContent = 'Great progress';
+        } else {
+          badgeEl.textContent = 'Let’s go!';
+        }
+        noteEl.textContent =
+          'Only ' + remaining + ' more tester' + (remaining === 1 ? '' : 's') +
+          ' to reach the goal — test an app now!';
+      }
+    };
+
+    renderGoal();
+    // Slowly creep toward the goal
+    setInterval(() => {
+      if (current < GOAL_TARGET) {
+        current += Math.random() < 0.5 ? 1 : 0;
+        renderGoal();
+      }
+    }, 4000);
+  }
+
+  // Per-app stats (rating + testers) and per-app tester goal
   document.querySelectorAll('.app-card').forEach(card => {
     const statsDiv = card.querySelector('.stats');
     if (!statsDiv) return;
@@ -101,9 +159,24 @@
     const testers = Math.floor(Math.random() * (400 - 20 + 1)) + 20;
     const testersFormatted = testers.toLocaleString();
 
-    statsDiv.innerHTML = `
-      <span class="rating">${stars} ${rating}</span>
-      <span class="testers">👥 ${testersFormatted} tested</span>
-    `;
+    statsDiv.innerHTML =
+      '<span class="rating">' + stars + ' ' + rating + '</span>' +
+      '<span class="testers">👥 ' + testersFormatted + ' tested</span>';
+
+    // Per-app tester goal: goal is testers + a random remaining amount
+    const goalBox = card.querySelector('.goal-sm');
+    if (goalBox) {
+      const goalTarget = testers + Math.floor(Math.random() * (150 - 30 + 1)) + 30;
+      const goalCurrent = goalBox.querySelector('.goal-current');
+      const goalTargetEl = goalBox.querySelector('.goal-target');
+      const goalPct = goalBox.querySelector('.goal-pct');
+      const goalFill = goalBox.querySelector('.goal-fill');
+
+      const pct = Math.round((testers / goalTarget) * 100);
+      goalCurrent.textContent = testersFormatted;
+      goalTargetEl.textContent = goalTarget.toLocaleString();
+      goalPct.textContent = pct + '%';
+      goalFill.style.width = pct + '%';
+    }
   });
 })();
