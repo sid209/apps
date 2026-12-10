@@ -1,6 +1,8 @@
 /* ===== Simple Text-Only App Promo - Script ===== */
 
 (function () {
+  const MIN_TEST_DAYS = 7; // Feedback only accepted after 1 week of testing
+
   // Mobile menu toggle
   const menuToggle = document.querySelector('.menu-toggle');
   const navLinks = document.querySelector('.nav-links');
@@ -72,18 +74,6 @@
     });
   }, 1500);
 
-  // Prevent default on placeholder download links
-  document.querySelectorAll('a[href="#download"], a[href="#"]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      // You can replace this with an actual store link or modal
-      const target = document.getElementById('download');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
   // Simulate live online count
   const countEl = document.getElementById('online-count');
   if (countEl) {
@@ -145,9 +135,13 @@
   }
 
   // Per-app stats (rating + testers) and per-app tester goal
+  const appRegistry = [];
+
   document.querySelectorAll('.app-card').forEach(card => {
     const statsDiv = card.querySelector('.stats');
     if (!statsDiv) return;
+
+    const appName = card.querySelector('h3').textContent.trim();
 
     // Random rating between 3.0 and 5.0 (one decimal)
     const rating = (Math.random() * (5 - 3) + 3).toFixed(1);
@@ -165,8 +159,9 @@
 
     // Per-app tester goal: goal is testers + a random remaining amount
     const goalBox = card.querySelector('.goal-sm');
+    let goalTarget = testers + 100;
     if (goalBox) {
-      const goalTarget = testers + Math.floor(Math.random() * (150 - 30 + 1)) + 30;
+      goalTarget = testers + Math.floor(Math.random() * (150 - 30 + 1)) + 30;
       const goalCurrent = goalBox.querySelector('.goal-current');
       const goalTargetEl = goalBox.querySelector('.goal-target');
       const goalPct = goalBox.querySelector('.goal-pct');
@@ -178,5 +173,206 @@
       goalPct.textContent = pct + '%';
       goalFill.style.width = pct + '%';
     }
+
+    appRegistry.push({
+      name: appName,
+      testers: testers,
+      goalTarget: goalTarget,
+      statsDiv: statsDiv,
+      goalBox: goalBox,
+    });
   });
+
+  /* =======================================================
+     FEEDBACK COLUMN
+     Requires the tester to have used the app for >= 1 week
+     ======================================================= */
+  const form = document.getElementById('feedback-form');
+  if (form) {
+    const appSelect = document.getElementById('fb-app');
+    const daysInput = document.getElementById('fb-days');
+    const daysHint = document.getElementById('fb-days-hint');
+    const textInput = document.getElementById('fb-text');
+    const starWrap = document.getElementById('fb-stars');
+    const errorEl = document.getElementById('fb-error');
+    const successEl = document.getElementById('fb-success');
+    const listEl = document.getElementById('fb-list');
+    let rating = 0;
+
+    // Populate app dropdown from the app cards
+    appRegistry.forEach(app => {
+      const opt = document.createElement('option');
+      opt.value = app.name;
+      opt.textContent = app.name;
+      appSelect.appendChild(opt);
+    });
+
+    // Star picker
+    const stars = starWrap.querySelectorAll('.star');
+    const paintStars = value => {
+      stars.forEach(s => {
+        const v = Number(s.dataset.value);
+        s.classList.toggle('active', v <= value);
+        s.setAttribute('aria-checked', v === value ? 'true' : 'false');
+      });
+    };
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        rating = Number(star.dataset.value);
+        paintStars(rating);
+      });
+      star.addEventListener('mouseenter', () => paintStars(Number(star.dataset.value)));
+    });
+    starWrap.addEventListener('mouseleave', () => paintStars(rating));
+
+    // Live validation hint for days tested
+    const updateDaysHint = () => {
+      const days = parseInt(daysInput.value, 10);
+      daysHint.classList.remove('ok', 'warn');
+      if (!days || isNaN(days)) {
+        daysHint.textContent = 'Minimum ' + MIN_TEST_DAYS + ' days of testing required before feedback.';
+      } else if (days < MIN_TEST_DAYS) {
+        daysHint.textContent = '⏳ ' + (MIN_TEST_DAYS - days) + ' more day' + (MIN_TEST_DAYS - days === 1 ? '' : 's') + ' of testing needed (minimum ' + MIN_TEST_DAYS + ' days).';
+        daysHint.classList.add('warn');
+      } else {
+        daysHint.textContent = '✅ ' + days + ' days of testing — you’re eligible to give feedback!';
+        daysHint.classList.add('ok');
+      }
+    };
+    daysInput.addEventListener('input', updateDaysHint);
+
+    // Preselect app when clicking a card's "Leave feedback" link
+    document.querySelectorAll('.feedback-link').forEach(link => {
+      link.addEventListener('click', () => {
+        appSelect.value = link.dataset.app || '';
+        errorEl.hidden = true;
+        successEl.hidden = true;
+      });
+    });
+
+    const showError = msg => {
+      errorEl.textContent = msg;
+      errorEl.hidden = false;
+      successEl.hidden = true;
+    };
+
+    // Render saved feedback (localStorage) + newest first
+    const STORAGE_KEY = 'app-promo-feedback';
+    const loadFeedback = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    };
+    const saveFeedback = list => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) { /* storage unavailable — ignore */ }
+    };
+
+    const renderFeedback = () => {
+      const items = loadFeedback();
+      listEl.innerHTML = '';
+      if (!items.length) {
+        const li = document.createElement('li');
+        li.className = 'fb-empty';
+        li.textContent = 'No feedback yet — be the first!';
+        listEl.appendChild(li);
+        return;
+      }
+      items.slice(0, 6).forEach(item => {
+        const li = document.createElement('li');
+        const head = document.createElement('div');
+        head.className = 'fb-item-head';
+
+        const app = document.createElement('span');
+        app.className = 'fb-app';
+        app.textContent = item.app;
+
+        const meta = document.createElement('span');
+        meta.className = 'fb-meta';
+        meta.textContent = item.days + ' days tested';
+
+        const starLine = document.createElement('span');
+        starLine.className = 'fb-stars';
+        starLine.textContent = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+
+        head.appendChild(app);
+        head.appendChild(starLine);
+        head.appendChild(meta);
+
+        const text = document.createElement('p');
+        text.className = 'fb-text';
+        text.textContent = item.text;
+
+        li.appendChild(head);
+        li.appendChild(text);
+        listEl.appendChild(li);
+      });
+    };
+
+    renderFeedback();
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorEl.hidden = true;
+      successEl.hidden = true;
+
+      const appName = appSelect.value;
+      const days = parseInt(daysInput.value, 10);
+      const text = textInput.value.trim();
+
+      if (!appName) {
+        showError('Please choose which app you tested.');
+        return;
+      }
+      if (!days || isNaN(days)) {
+        showError('Please enter how many days you tested the app.');
+        return;
+      }
+      if (days < MIN_TEST_DAYS) {
+        showError('⏳ Please test the app for at least 1 week (' + MIN_TEST_DAYS + ' days) before giving feedback. You’ve tested it for ' + days + ' day' + (days === 1 ? '' : 's') + '.');
+        return;
+      }
+      if (!rating) {
+        showError('Please give a star rating out of 5.');
+        return;
+      }
+      if (text.length < 10) {
+        showError('Please add a little more detail (at least 10 characters).');
+        return;
+      }
+
+      // Save
+      const items = loadFeedback();
+      items.unshift({ app: appName, days: days, rating: rating, text: text, date: new Date().toISOString() });
+      saveFeedback(items);
+      renderFeedback();
+
+      // Bump that app's tester count + goal progress
+      const entry = appRegistry.find(a => a.name === appName);
+      if (entry) {
+        entry.testers += 1;
+        const formatted = entry.testers.toLocaleString();
+        const pct = Math.min(100, Math.round((entry.testers / entry.goalTarget) * 100));
+        const testersSpan = entry.statsDiv.querySelector('.testers');
+        if (testersSpan) testersSpan.textContent = '👥 ' + formatted + ' tested';
+        if (entry.goalBox) {
+          entry.goalBox.querySelector('.goal-current').textContent = formatted;
+          entry.goalBox.querySelector('.goal-pct').textContent = pct + '%';
+          entry.goalBox.querySelector('.goal-fill').style.width = pct + '%';
+        }
+      }
+
+      successEl.textContent = '🎉 Thanks! Your feedback for ' + appName + ' has been recorded. Keep testing!';
+      successEl.hidden = false;
+
+      form.reset();
+      rating = 0;
+      paintStars(0);
+      updateDaysHint();
+      successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
 })();

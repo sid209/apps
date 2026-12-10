@@ -7,6 +7,8 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 - Single-column, inline card sequence — one app per row, optimized for phones
 - Live "people online" counter with a pulsing indicator
 - Per-app star rating (out of 5) and tester count
+- Tester goal tracker (overall + per-app) with animated progress bars
+- **Feedback column** with a mandatory 1-week minimum testing period before a tester can submit
 - Each "Test" button links directly to the app's Google Play Store listing
 - No build step and no external runtime dependencies
 
