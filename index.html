@@ -2,18 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1220">
   <title>Try the Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
   <main class="page">
 
-    <!-- Hero / CTA -->
+    <!-- ===== App detail page (Play Store style) ===== -->
+    <section class="store" id="store">
+      <div class="store-topbar">
+        <span class="store-back" aria-hidden="true">‹</span>
+        <span class="store-topbar-title" id="detail-top-title">App</span>
+        <button type="button" class="store-share" aria-label="Share">⇪</button>
+      </div>
+
+      <div class="store-head">
+        <div class="store-icon" id="detail-icon">📊</div>
+        <div class="store-head-info">
+          <h1 id="detail-name">App</h1>
+          <p class="store-dev" id="detail-dev">Dreamers and Doers</p>
+          <div class="store-tags">
+            <span class="tag tag-cat" id="detail-category">Category</span>
+            <span class="tag tag-free">FREE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-metrics">
+        <div class="metric">
+          <span class="metric-value" id="detail-rating">4.6★</span>
+          <span class="metric-label">rating</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value" id="detail-downloads">50K+</span>
+          <span class="metric-label">downloads</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value" id="detail-tests">0</span>
+          <span class="metric-label">testers</span>
+        </div>
+      </div>
+
+      <a class="btn btn-block store-install" id="detail-install" href="#">Install</a>
+      <p class="store-note" id="detail-note">Free forever · Test it for 7 days and tell us what you think</p>
+
+      <!-- Tester goal -->
+      <div class="goal goal-store" id="detail-goal">
+        <div class="goal-head">
+          <span class="goal-label">🎯 <span id="detail-goal-current">0</span>/<span id="detail-goal-target">0</span> tester goal</span>
+          <span class="goal-pct" id="detail-goal-pct">0%</span>
+        </div>
+        <div class="goal-bar"><span class="goal-fill" id="detail-goal-fill"></span></div>
+      </div>
+
+      <!-- Screenshots -->
+      <section class="store-block">
+        <h2 class="store-block-title">Screenshots</h2>
+        <div class="shots" id="detail-shots"></div>
+      </section>
+
+      <!-- About -->
+      <section class="store-block">
+        <h2 class="store-block-title">About this app</h2>
+        <p class="store-about" id="detail-about"></p>
+        <ul class="feature-list" id="detail-features"></ul>
+      </section>
+
+      <!-- Ratings and reviews -->
+      <section class="store-block">
+        <h2 class="store-block-title">Ratings and reviews</h2>
+        <div class="ratings">
+          <div class="ratings-score">
+            <span class="ratings-big" id="detail-big-rating">4.6</span>
+            <span class="ratings-star">★</span>
+            <span class="ratings-count" id="detail-review-count">0 reviews</span>
+          </div>
+          <div class="ratings-bars" id="detail-bars"></div>
+        </div>
+        <div class="review-card">
+          <div class="review-head">
+            <span class="review-avatar" id="review-avatar">😀</span>
+            <div>
+              <strong id="review-name">A happy tester</strong>
+              <span class="review-stars" id="review-stars">★★★★★</span>
+            </div>
+          </div>
+          <p class="review-text" id="review-text">Been using this for a couple of weeks now — it saves me a lot of time every day.</p>
+        </div>
+        <a href="#feedback" class="review-cta">✍️ Write a review</a>
+      </section>
+
+      <!-- What's new -->
+      <section class="store-block">
+        <h2 class="store-block-title">What's new</h2>
+        <ul class="whatsnew" id="detail-whatsnew">
+          <li><span class="wn-date">This week</span> Performance improvements and bug fixes</li>
+          <li><span class="wn-date">Earlier</span> Redesigned interface with a faster experience</li>
+          <li><span class="wn-date">Earlier</span> Added tester feedback and goal tracking</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- ===== Hero / live status ===== -->
     <section class="hero">
       <div class="hero-text">
         <h1>Try our free apps 📱</h1>
@@ -23,7 +118,6 @@
           <span class="count">73</span> people online
         </div>
 
-        <!-- Tester goal tracker -->
         <div class="goal" id="goal">
           <div class="goal-head">
             <span class="goal-label">🎯 <span id="goal-current">0</span> of <span id="goal-target">500</span> testers</span>
@@ -34,17 +128,16 @@
         </div>
 
         <div class="hero-actions">
-          <a href="#apps" class="btn">View all apps</a>
+          <a href="#apps" class="btn">Browse apps</a>
           <a href="#feedback" class="btn btn-ghost">Give feedback 💬</a>
         </div>
       </div>
     </section>
 
-    <!-- Apps by category -->
+    <!-- ===== All apps ===== -->
     <section class="apps-section" id="apps">
       <div class="apps-container">
 
-        <!-- Search -->
         <div class="apps-search">
           <div class="search-box">
             <span class="search-icon" aria-hidden="true">🔍</span>
@@ -54,7 +147,6 @@
           <p class="search-count" id="search-count">17 apps</p>
         </div>
 
-        <!-- Category filter -->
         <div class="apps-toolbar">
           <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter apps by category">
             <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">✨ All</button>
@@ -73,62 +165,49 @@
             <span class="category-count"></span>
           </div>
           <div class="apps">
-            <!-- Keyword Research -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Keyword Research 📊</h3>
-                <p class="dev">Open Youtube Keyword Tool • Dreamers and Doers</p>
-                <p class="desc">Find profitable Amazon keywords with AI-powered analysis</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+
+            <div class="app-card" data-name="Keyword Research" data-emoji="📊" data-cat="SEO & Marketing" data-desc="Find profitable Amazon keywords with AI-powered analysis">
+              <div class="row-icon" style="--g1:#7c3aed;--g2:#ec4899">📊</div>
+              <div class="row-info">
+                <h3 class="row-name">Keyword Research</h3>
+                <p class="row-dev">Open Youtube Keyword Tool • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.6</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Keyword Research 📊">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.ytkeyword.research" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.ytkeyword.research" class="install">Install</a>
             </div>
 
-            <!-- Open Amazon Keyword Research -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Open Amazon Keyword Research 🔍</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Search and discover profitable Amazon keywords using AI-powered tools</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Open Amazon Keyword Research" data-emoji="🔍" data-cat="SEO & Marketing" data-desc="Search and discover profitable Amazon keywords using AI-powered tools">
+              <div class="row-icon" style="--g1:#f59e0b;--g2:#ef4444">🔍</div>
+              <div class="row-info">
+                <h3 class="row-name">Open Amazon Keyword Research</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.5</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Open Amazon Keyword Research 🔍">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.openamazon.keywordresearch" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.openamazon.keywordresearch" class="install">Install</a>
             </div>
 
-            <!-- Open Keyword Research Tool -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Open Keyword Research Tool 🔎</h3>
-                <p class="dev">TOTALLY FREE KEYWORD RESEARCH TOOL • Dreamers and Doers</p>
-                <p class="desc">Free keyword research tool using Google Autocomplete for ideas</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Open Keyword Research Tool" data-emoji="🔎" data-cat="SEO & Marketing" data-desc="Free keyword research tool using Google Autocomplete for ideas">
+              <div class="row-icon" style="--g1:#0ea5e9;--g2:#8b5cf6">🔎</div>
+              <div class="row-info">
+                <h3 class="row-name">Open Keyword Research Tool</h3>
+                <p class="row-dev">TOTALLY FREE KEYWORD RESEARCH TOOL • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.7</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Open Keyword Research Tool 🔎">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool" class="install">Install</a>
             </div>
+
           </div>
         </div>
 
@@ -139,43 +218,35 @@
             <span class="category-count"></span>
           </div>
           <div class="apps">
-            <!-- Viral Score -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Viral Score 📈</h3>
-                <p class="dev">Medium Viral Score Tool • Dreamers and Doers</p>
-                <p class="desc">Analyze Redbubble product performance, sales, and revenue metrics</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+
+            <div class="app-card" data-name="Viral Score" data-emoji="📈" data-cat="Business & Market Data" data-desc="Analyze Redbubble product performance, sales, and revenue metrics">
+              <div class="row-icon" style="--g1:#10b981;--g2:#0ea5e9">📈</div>
+              <div class="row-info">
+                <h3 class="row-name">Viral Score</h3>
+                <p class="row-dev">Medium Viral Score Tool • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.4</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Viral Score 📈">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.mediumviralscoretool.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.mediumviralscoretool.app" class="install">Install</a>
             </div>
 
-            <!-- RedSpy -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>RedSpy • Marketplace Demand 📊</h3>
-                <p class="dev">RedSpy: Redbubble Market Data • Dreamers and Doers</p>
-                <p class="desc">Track Redbubble product demand, revenue, and market trends</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="RedSpy • Marketplace Demand" data-emoji="📊" data-cat="Business & Market Data" data-desc="Track Redbubble product demand, revenue, and market trends">
+              <div class="row-icon" style="--g1:#ef4444;--g2:#f59e0b">📊</div>
+              <div class="row-info">
+                <h3 class="row-name">RedSpy • Marketplace Demand</h3>
+                <p class="row-dev">RedSpy: Redbubble Market Data • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.5</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="RedSpy • Marketplace Demand 📊">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.redspy.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.redspy.app" class="install">Install</a>
             </div>
+
           </div>
         </div>
 
@@ -186,62 +257,49 @@
             <span class="category-count"></span>
           </div>
           <div class="apps">
-            <!-- Open Chat 4 All -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Open Chat 4 All 💬</h3>
-                <p class="dev">Open Chat 4 All OPEN CLOUD LLM • Dreamers and Doers</p>
-                <p class="desc">Chat with AI, ask questions, write code, and explore ideas</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+
+            <div class="app-card" data-name="Open Chat 4 All" data-emoji="💬" data-cat="AI & Productivity" data-desc="Chat with AI, ask questions, write code, and explore ideas">
+              <div class="row-icon" style="--g1:#6366f1;--g2:#22d3ee">💬</div>
+              <div class="row-info">
+                <h3 class="row-name">Open Chat 4 All</h3>
+                <p class="row-dev">Open Chat 4 All OPEN CLOUD LLM • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.8</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Open Chat 4 All 💬">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.develop.allchat" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.develop.allchat" class="install">Install</a>
             </div>
 
-            <!-- Open 4 All Image Enlarger -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Open 4 All Image Enlarger 🔍</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Batch resize and upscale images using AI neighbor technology</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Open 4 All Image Enlarger" data-emoji="🖼️" data-cat="AI & Productivity" data-desc="Batch resize and upscale images using AI neighbor technology">
+              <div class="row-icon" style="--g1:#06b6d4;--g2:#3b82f6">🖼️</div>
+              <div class="row-info">
+                <h3 class="row-name">Open 4 All Image Enlarger</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.3</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Open 4 All Image Enlarger 🔍">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=org.example.aiimageenlarger" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=org.example.aiimageenlarger" class="install">Install</a>
             </div>
 
-            <!-- Focus Buddy -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Focus Buddy Interval Timer ⏱️</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Set timed intervals to boost productivity and manage focus</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Focus Buddy Interval Timer" data-emoji="⏱️" data-cat="AI & Productivity" data-desc="Set timed intervals to boost productivity and manage focus">
+              <div class="row-icon" style="--g1:#f97316;--g2:#eab308">⏱️</div>
+              <div class="row-info">
+                <h3 class="row-name">Focus Buddy Interval Timer</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.6</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Focus Buddy Interval Timer ⏱️">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app" class="install">Install</a>
             </div>
+
           </div>
         </div>
 
@@ -252,119 +310,91 @@
             <span class="category-count"></span>
           </div>
           <div class="apps">
-            <!-- NumberFall -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>NumberFall: Merge Block Puzzle 🧩</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Merge block puzzle game with daily challenges and competitive leaderboards</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+
+            <div class="app-card" data-name="NumberFall: Merge Block Puzzle" data-emoji="🧩" data-cat="Games" data-desc="Merge block puzzle game with daily challenges and competitive leaderboards">
+              <div class="row-icon" style="--g1:#8b5cf6;--g2:#3b82f6">🧩</div>
+              <div class="row-info">
+                <h3 class="row-name">NumberFall: Merge Block Puzzle</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.2</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="NumberFall: Merge Block Puzzle 🧩">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.numberfallmergeblockpuzzle.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.numberfallmergeblockpuzzle.app" class="install">Install</a>
             </div>
 
-            <!-- Neon Smash Free Game -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Neon Smash Free Game 🎮</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Play a neon-themed block-smash puzzle game with endless levels</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Neon Smash Free Game" data-emoji="🎮" data-cat="Games" data-desc="Play a neon-themed block-smash puzzle game with endless levels">
+              <div class="row-icon" style="--g1:#06b6d4;--g2:#a855f7">🎮</div>
+              <div class="row-info">
+                <h3 class="row-name">Neon Smash Free Game</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.1</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Neon Smash Free Game 🎮">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.neonsmashfreegame.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.neonsmashfreegame.app" class="install">Install</a>
             </div>
 
-            <!-- Neon Blast -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Neon Blast: It All Free Game 🌌</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Fast-paced endless runner with neon visuals and challenging obstacles</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Neon Blast: It All Free Game" data-emoji="🌌" data-cat="Games" data-desc="Fast-paced endless runner with neon visuals and challenging obstacles">
+              <div class="row-icon" style="--g1:#f43f5e;--g2:#8b5cf6">🌌</div>
+              <div class="row-info">
+                <h3 class="row-name">Neon Blast: It All Free Game</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.3</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Neon Blast: It All Free Game 🌌">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.neonblastitallfreegame.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.neonblastitallfreegame.app" class="install">Install</a>
             </div>
 
-            <!-- Jump Baby Ghost -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Jump Baby Ghost 👻</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Simple ghost-jumping game with cute graphics and score tracking</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Jump Baby Ghost" data-emoji="👻" data-cat="Games" data-desc="Simple ghost-jumping game with cute graphics and score tracking">
+              <div class="row-icon" style="--g1:#94a3b8;--g2:#6366f1">👻</div>
+              <div class="row-info">
+                <h3 class="row-name">Jump Baby Ghost</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.4</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Jump Baby Ghost 👻">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.jumpbabyghost.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.jumpbabyghost.app" class="install">Install</a>
             </div>
 
-            <!-- Genius Memory Pro -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Genius Memory Pro 🧠</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Train your memory with numbers, patterns, and visual challenges</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Genius Memory Pro" data-emoji="🧠" data-cat="Games" data-desc="Train your memory with numbers, patterns, and visual challenges">
+              <div class="row-icon" style="--g1:#f59e0b;--g2:#ef4444">🧠</div>
+              <div class="row-info">
+                <h3 class="row-name">Genius Memory Pro</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.5</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Genius Memory Pro 🧠">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.geniusmemorypro.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.geniusmemorypro.app" class="install">Install</a>
             </div>
 
-            <!-- Retro Bird Migration Game -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Retro Bird Migration Game 🐦</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Simple retro-style bird migration game with endless play</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Retro Bird Migration Game" data-emoji="🐦" data-cat="Games" data-desc="Simple retro-style bird migration game with endless play">
+              <div class="row-icon" style="--g1:#22c55e;--g2:#06b6d4">🐦</div>
+              <div class="row-info">
+                <h3 class="row-name">Retro Bird Migration Game</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.0</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Retro Bird Migration Game 🐦">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.retrobirdmigrationgame.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.retrobirdmigrationgame.app" class="install">Install</a>
             </div>
+
           </div>
         </div>
 
@@ -375,69 +405,56 @@
             <span class="category-count"></span>
           </div>
           <div class="apps">
-            <!-- Daily Bible -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Daily Bible 📖</h3>
-                <p class="dev">Bible First God First • Dreamers and Doers</p>
-                <p class="desc">Read daily Bible verses, devotionals, and inspirational content</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+
+            <div class="app-card" data-name="Daily Bible" data-emoji="📖" data-cat="Lifestyle" data-desc="Read daily Bible verses, devotionals, and inspirational content">
+              <div class="row-icon" style="--g1:#f59e0b;--g2:#b45309">📖</div>
+              <div class="row-info">
+                <h3 class="row-name">Daily Bible</h3>
+                <p class="row-dev">Bible First God First • Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.7</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Daily Bible 📖">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Install</a>
             </div>
 
-            <!-- MANGA PICK -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>MANGA PICK 🎨</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Browse manga titles, read summaries, and discover new series</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="MANGA PICK" data-emoji="🎨" data-cat="Lifestyle" data-desc="Browse manga titles, read summaries, and discover new series">
+              <div class="row-icon" style="--g1:#ec4899;--g2:#8b5cf6">🎨</div>
+              <div class="row-info">
+                <h3 class="row-name">MANGA PICK</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.6</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="MANGA PICK 🎨">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Install</a>
             </div>
 
-            <!-- Wheel of Emotions -->
-            <div class="app-card">
-              <div class="app-info">
-                <h3>Wheel of Emotions app 😊</h3>
-                <p class="dev">Dreamers and Doers</p>
-                <p class="desc">Identify, understand, and track your emotions with interactive wheel</p>
-                <div class="stats"></div>
-                <div class="goal goal-sm">
-                  <div class="goal-head">
-                    <span class="goal-label">🎯 <span class="goal-current">0</span>/<span class="goal-target">0</span> tester goal</span>
-                    <span class="goal-pct">0%</span>
-                  </div>
-                  <div class="goal-bar"><span class="goal-fill"></span></div>
+            <div class="app-card" data-name="Wheel of Emotions app" data-emoji="😊" data-cat="Lifestyle" data-desc="Identify, understand, and track your emotions with interactive wheel">
+              <div class="row-icon" style="--g1:#fb7185;--g2:#f59e0b">😊</div>
+              <div class="row-info">
+                <h3 class="row-name">Wheel of Emotions app</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+                <div class="row-meta">
+                  <span class="row-rating">★★★★★</span><b class="row-score">4.2</b>
+                  <span class="row-sep">•</span>
+                  <span class="row-tests">👥 0</span>
                 </div>
-                <a href="#feedback" class="feedback-link" data-app="Wheel of Emotions app 😊">💬 Leave feedback</a>
               </div>
-              <a href="https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app" class="install">Test</a>
+              <a href="https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app" class="install">Install</a>
             </div>
+
           </div>
         </div>
 
       </div>
     </section>
 
-    <!-- Feedback column -->
+    <!-- ===== Feedback column ===== -->
     <section class="feedback" id="feedback">
       <div class="feedback-head">
         <h2>Give feedback 💬</h2>
@@ -445,7 +462,6 @@
       </div>
 
       <div class="feedback-cols">
-        <!-- Column 1: form -->
         <div class="feedback-col feedback-form-col">
           <form class="feedback-form" id="feedback-form" novalidate>
             <div class="field">
@@ -489,7 +505,6 @@
           </form>
         </div>
 
-        <!-- Column 2: rules + recent feedback -->
         <div class="feedback-col feedback-side-col">
           <div class="feedback-rules">
             <h3>Before you send ✅</h3>
@@ -513,9 +528,18 @@
 
   </main>
 
+  <!-- ===== Bottom navigation (app-store style) ===== -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button type="button" class="bn-item active" data-nav="home"><span class="bn-icon">🏠</span>Home</button>
+    <button type="button" class="bn-item" data-nav="games"><span class="bn-icon">🎮</span>Games</button>
+    <button type="button" class="bn-item" data-nav="apps"><span class="bn-icon">🧩</span>Apps</button>
+    <button type="button" class="bn-item" data-nav="search"><span class="bn-icon">🔍</span>Search</button>
+    <button type="button" class="bn-item" data-nav="feedback"><span class="bn-icon">💬</span>Feedback</button>
+  </nav>
+
   <!-- Back to top -->
   <button type="button" class="to-top" id="to-top" aria-label="Back to top" hidden>↑</button>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
