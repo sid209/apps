@@ -184,48 +184,6 @@
   });
 
   /* =======================================================
-     GIVEAWAY — $100 Amazon gift card
-     ======================================================= */
-  const entriesEl = document.getElementById('prize-entries');
-  const daysLeftEl = document.getElementById('prize-days-left');
-  const deadlineEl = document.getElementById('prize-deadline');
-
-  // Entries so far (simulated, increases with each feedback submission)
-  let prizeEntries = Math.floor(Math.random() * (240 - 60 + 1)) + 60;
-
-  // Draw closes 30 days from first visit, stored locally so it stays consistent
-  const DEADLINE_KEY = 'app-promo-draw-deadline';
-  let deadline = new Date();
-  try {
-    const saved = localStorage.getItem(DEADLINE_KEY);
-    if (saved) {
-      deadline = new Date(saved);
-    } else {
-      deadline.setDate(deadline.getDate() + 30);
-      localStorage.setItem(DEADLINE_KEY, deadline.toISOString());
-    }
-  } catch (e) {
-    deadline.setDate(deadline.getDate() + 30);
-  }
-
-  const renderPrize = () => {
-    if (entriesEl) entriesEl.textContent = prizeEntries.toLocaleString();
-    if (deadlineEl) {
-      deadlineEl.textContent = deadline.toLocaleDateString(undefined, {
-        day: 'numeric', month: 'short', year: 'numeric',
-      });
-    }
-    if (daysLeftEl) {
-      const ms = deadline.getTime() - Date.now();
-      const days = Math.max(0, Math.ceil(ms / 86400000));
-      daysLeftEl.textContent = days;
-    }
-  };
-  renderPrize();
-  // Refresh the countdown each day
-  setInterval(renderPrize, 60000);
-
-  /* =======================================================
      FEEDBACK COLUMN
      Requires the tester to have used the app for >= 1 week
      ======================================================= */
@@ -412,12 +370,8 @@
         }
       }
 
-      successEl.textContent = '🎉 Thanks! Your feedback for ' + appName + ' has been recorded — you are entered in the $100 Amazon gift card draw!';
+      successEl.textContent = '🎉 Thanks! Your feedback for ' + appName + ' has been recorded. Keep testing!';
       successEl.hidden = false;
-
-      // Add this tester to the giveaway count
-      prizeEntries += 1;
-      renderPrize();
 
       form.reset();
       rating = 0;
