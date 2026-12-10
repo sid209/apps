@@ -17,7 +17,8 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 | `index.html` | Page markup |
 | `style.css` | Styling and responsive layout |
 | `script.js` | Live counter, ratings, tester counts |
-| `app_links.txt` | Reference list of all Play Store links |
+
+> `app_links.txt` is kept locally as a reference for the Play Store links and is excluded from the public repo via `.gitignore`.
 
 ## Local preview
 
@@ -31,4 +32,6 @@ Then visit <http://localhost:8000>.
 
 ## Live site
 
-<https://sid209.github.io/app-promo-page/>
+<https://dreamersanddoersdevs.com/apps/>
+
+Repository: <https://github.com/sid209/apps>
