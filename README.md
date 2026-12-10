@@ -4,21 +4,21 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 
 ## Features
 
-- **Play Store–style app page**: icon, name, developer, category, rating, install count, screenshots strip, ratings breakdown, a sample review, and a live tester progress bar
-- Tapping any app switches the detail panel to that app and selects it in the list
-- **Apps grouped by category** with a sticky, tappable filter bar plus search:
+- **17 free apps** in a single-column list with search and a sticky category filter:
   - 🎯 SEO & Marketing (3)
   - 📈 Business & Market Data (2)
   - 🤖 AI & Productivity (3)
   - 🎮 Games (6)
   - 📚 Lifestyle (3)
-- Single-column, compact app rows — one app per row, optimized for phones
-- Fixed bottom navigation (Home / Games / Apps / Search / Feedback)
-- Live "people online" counter with a pulsing indicator
-- Per-app star rating (out of 5) and tester count
-- Tester goal tracker (overall + per-app) with animated progress bars
-- **Feedback column** with a mandatory 1-week minimum testing period before a tester can submit, plus an honesty confirmation checkbox
-- Each "Install" button links directly to the app's Google Play Store listing
+- One app per row with emoji icon, name, developer, and a direct Google Play **Install** link
+- **Review form** with:
+  - App selection
+  - Days-tested field with a mandatory **7-day minimum**
+  - Star rating out of 5
+  - Review text
+  - Honesty confirmation checkbox
+- Reviews are saved locally in `localStorage` under `app-promo-feedback`
+- Text and emoji only — no images
 - No build step and no external runtime dependencies
 
 ## Files
@@ -27,7 +27,7 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 | --- | --- |
 | `index.html` | Page markup |
 | `style.css` | Styling and responsive layout |
-| `script.js` | Live counter, ratings, tester counts |
+| `script.js` | Search/filter and review form logic |
 
 > `app_links.txt` is kept locally as a reference for the Play Store links and is excluded from the public repo via `.gitignore`.
 
