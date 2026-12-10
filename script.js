@@ -184,6 +184,61 @@
   });
 
   /* =======================================================
+     CATEGORY FILTER
+     ======================================================= */
+  const chips = document.querySelectorAll('.chip');
+  const groups = document.querySelectorAll('.category-group');
+
+  if (chips.length && groups.length) {
+    // Fill in per-category app counts
+    groups.forEach(group => {
+      const count = group.querySelectorAll('.app-card').length;
+      const label = group.querySelector('.category-count');
+      if (label) label.textContent = count + (count === 1 ? ' app' : ' apps');
+
+      const chip = document.querySelector('.chip[data-filter="' + group.dataset.category + '"]');
+      if (chip) {
+        const badge = document.createElement('span');
+        badge.className = 'chip-count';
+        badge.textContent = count;
+        chip.appendChild(badge);
+      }
+    });
+
+    const total = document.querySelectorAll('.app-card').length;
+    const allChip = document.querySelector('.chip[data-filter="all"]');
+    if (allChip) {
+      const badge = document.createElement('span');
+      badge.className = 'chip-count';
+      badge.textContent = total;
+      allChip.appendChild(badge);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+
+        chips.forEach(c => {
+          const isActive = c === chip;
+          c.classList.toggle('active', isActive);
+          c.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        groups.forEach(group => {
+          const show = filter === 'all' || group.dataset.category === filter;
+          group.hidden = !show;
+        });
+
+        // Reveal any cards that were hidden by the scroll animation
+        document.querySelectorAll('.category-group:not([hidden]) .app-card').forEach(el => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  }
+
+  /* =======================================================
      FEEDBACK COLUMN
      Requires the tester to have used the app for >= 1 week
      ======================================================= */

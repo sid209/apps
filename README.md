@@ -4,6 +4,12 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 
 ## Features
 
+- **Apps grouped by category** with a sticky, tappable filter bar:
+  - 🎯 SEO & Marketing (3)
+  - 📈 Business & Market Data (2)
+  - 🤖 AI & Productivity (3)
+  - 🎮 Games (6)
+  - 📚 Lifestyle (3)
 - Single-column, inline card sequence — one app per row, optimized for phones
 - Live "people online" counter with a pulsing indicator
 - Per-app star rating (out of 5) and tester count
