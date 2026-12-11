@@ -10,7 +10,7 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
   - 🤖 AI & Productivity (3)
   - 🎮 Games (6)
   - 📚 Lifestyle (3)
-- One app per row with emoji icon, name, developer, and a direct Google Play **Install** link
+- One app per row with a monogram icon, name, developer, and a direct Google Play **Install** link
 - **Review form** with:
   - App selection
   - Days-tested field with a mandatory **7-day minimum**
@@ -18,7 +18,7 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
   - Review text
   - Honesty confirmation checkbox
 - Reviews are saved locally in `localStorage` under `app-promo-feedback`
-- Text and emoji only — no images
+- Text only — no images or emoji
 - No build step and no external runtime dependencies
 
 ## Files

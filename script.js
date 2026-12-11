@@ -166,11 +166,11 @@
     if (!days || isNaN(days)) {
       daysHint.textContent = 'Minimum ' + MIN_TEST_DAYS + ' days of testing required before feedback.';
     } else if (days < MIN_TEST_DAYS) {
-      daysHint.textContent = '⏳ ' + (MIN_TEST_DAYS - days) + ' more day' + (MIN_TEST_DAYS - days === 1 ? '' : 's') +
+      daysHint.textContent = (MIN_TEST_DAYS - days) + ' more day' + (MIN_TEST_DAYS - days === 1 ? '' : 's') +
         ' of testing needed (minimum ' + MIN_TEST_DAYS + ' days).';
       daysHint.classList.add('warn');
     } else {
-      daysHint.textContent = '✅ ' + days + ' days of testing — you’re eligible to leave a review!';
+      daysHint.textContent = days + ' days of testing — you’re eligible to leave a review!';
       daysHint.classList.add('ok');
     }
   };
@@ -203,7 +203,7 @@
     if (!appName) { showError('Please choose which app you tested.'); return; }
     if (!days || isNaN(days)) { showError('Please enter how many days you tested the app.'); return; }
     if (days < MIN_TEST_DAYS) {
-      showError('⏳ Please test the app for at least 1 week (' + MIN_TEST_DAYS + ' days) before giving feedback. You’ve tested it for ' +
+      showError('Please test the app for at least 1 week (' + MIN_TEST_DAYS + ' days) before giving feedback. You’ve tested it for ' +
         days + ' day' + (days === 1 ? '' : 's') + '.');
       return;
     }
@@ -218,7 +218,7 @@
     items.unshift({ app: appName, days: days, rating: rating, text: text, date: new Date().toISOString() });
     saveReviews(items);
 
-    successEl.textContent = '🎉 Thanks! Your review for ' + appName + ' has been recorded. Keep testing!';
+    successEl.textContent = 'Thanks! Your review for ' + appName + ' has been recorded. Keep testing!';
     successEl.hidden = false;
 
     form.reset();
