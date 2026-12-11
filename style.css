@@ -258,23 +258,6 @@ button {
   border-color: #3a4a68;
 }
 
-.row-icon {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  line-height: 1;
-  color: var(--text-dim);
-  border-radius: 13px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-}
-
 .row-info {
   flex: 1;
   min-width: 0;
@@ -525,7 +508,6 @@ textarea.field-input {
   .apps-toolbar { margin: 0 -12px; padding: 9px 12px; }
   .category-group { margin-top: 18px; }
   .app-card { padding: 10px; gap: 10px; }
-  .row-icon { width: 48px; height: 48px; font-size: 12px; border-radius: 12px; }
   .row-name { font-size: 14px; }
   .install { min-height: 38px; padding: 8px 14px; font-size: 13px; }
   .review-section { padding: 34px 0 48px; margin-top: 26px; }
