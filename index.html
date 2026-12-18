@@ -7,7 +7,7 @@
   <title>Try the Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
               <input type="search" id="app-search" class="search-input" placeholder="Search apps…" aria-label="Search apps" autocomplete="off" enterkeyhint="search">
               <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>✕</button>
             </div>
-            <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+            <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="true" aria-controls="filter-panel">
               <span class="filter-icon" aria-hidden="true">
                 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12l-4.6 5.4v4.1L6.6 14V8.4L2 3z"/></svg>
               </span>
@@ -43,7 +43,7 @@
           </div>
         </div>
 
-        <div class="apps-toolbar filter-panel" id="filter-panel" hidden>
+        <div class="apps-toolbar filter-panel" id="filter-panel">
           <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter apps by category">
             <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
             <button type="button" class="chip" data-filter="apps" role="tab" aria-selected="false">Apps</button>
@@ -274,6 +274,6 @@
 
   </main>
 
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>

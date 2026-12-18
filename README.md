@@ -4,7 +4,7 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 
 ## Features
 
-- **17 free apps** in a single-column list with search and an optional filter panel (opened on demand):
+- **17 free apps** in a single-column list with search and filters (shown by default, collapsible via the Filters button):
   - Apps (11): SEO & Marketing (3), Business & Market Data (2), AI & Productivity (3), Lifestyle (3)
   - Games (6): Puzzle (3), Arcade (2), Casual (1)
 - One app per row with name, developer, and a direct Google Play **Install** link
