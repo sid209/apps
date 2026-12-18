@@ -8,6 +8,10 @@
   const chips = Array.from(document.querySelectorAll('#filter-chips .chip'));
   const subChipRow = document.getElementById('filter-subchips');
   const subChips = Array.from(document.querySelectorAll('#filter-subchips .sub-chip'));
+  const filterToggle = document.getElementById('filter-toggle');
+  const filterPanel = document.getElementById('filter-panel');
+  const filterBadge = document.getElementById('filter-badge');
+  const activeFilterEl = document.getElementById('active-filter');
   const searchInput = document.getElementById('app-search');
   const searchClear = document.getElementById('search-clear');
   const searchCount = document.getElementById('search-count');
@@ -54,9 +58,13 @@
   }
 
   const cardMeta = new Map();
+  const typeLabels = {};
   cards.forEach(card => {
     const group = card.closest('.category-group');
     const category = group ? group.dataset.category : '';
+    if (card.dataset.type && card.dataset.typeLabel) {
+      typeLabels[card.dataset.type] = card.dataset.typeLabel;
+    }
     cardMeta.set(card, (
       card.dataset.name + ' ' +
       card.querySelector('.row-dev').textContent + ' ' +
@@ -66,6 +74,32 @@
   });
 
   const filterState = { category: 'all', type: 'all', query: '' };
+
+  const updateFilterUI = () => {
+    const activeCount = (filterState.category !== 'all' ? 1 : 0) + (filterState.type !== 'all' ? 1 : 0);
+
+    if (filterBadge) {
+      filterBadge.hidden = activeCount === 0;
+      filterBadge.textContent = activeCount;
+    }
+    if (filterToggle) {
+      filterToggle.classList.toggle('has-filter', activeCount > 0);
+    }
+    if (activeFilterEl) {
+      if (activeCount === 0) {
+        activeFilterEl.hidden = true;
+        activeFilterEl.textContent = '';
+      } else {
+        let text = filterState.category === 'apps' ? 'Apps' : (filterState.category === 'games' ? 'Games' : '');
+        if (filterState.type !== 'all') {
+          const label = typeLabels[filterState.type] || filterState.type;
+          text = text ? text + ' › ' + label : label;
+        }
+        activeFilterEl.textContent = text;
+        activeFilterEl.hidden = false;
+      }
+    }
+  };
 
   const applyFilters = () => {
     let visible = 0;
@@ -97,6 +131,8 @@
       searchCount.textContent = visible + (visible === 1 ? ' app' : ' apps') +
         (filterState.query ? ' found' : '');
     }
+
+    updateFilterUI();
   };
 
   const paintSubChips = (parent, type) => {
@@ -135,6 +171,15 @@
   subChips.forEach(sub => {
     sub.addEventListener('click', () => selectType(sub.dataset.type));
   });
+
+  // Filters are an optional add-on: opened on demand by the user
+  if (filterToggle && filterPanel) {
+    filterToggle.addEventListener('click', () => {
+      const open = filterPanel.hidden;
+      filterPanel.hidden = !open;
+      filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
 
   paintSubChips('all', 'all');
 
