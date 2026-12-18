@@ -181,6 +181,12 @@ button {
 
 .filter-chips::-webkit-scrollbar { display: none; }
 
+.sub-chips {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
 .chip {
   flex-shrink: 0;
   scroll-snap-align: start;

@@ -7,7 +7,7 @@
   <title>Try the Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 
@@ -37,6 +37,17 @@
             <button type="button" class="chip" data-filter="apps" role="tab" aria-selected="false">Apps</button>
             <button type="button" class="chip" data-filter="games" role="tab" aria-selected="false">Games</button>
           </div>
+          <div class="filter-chips sub-chips" id="filter-subchips" role="tablist" aria-label="Filter by type" hidden>
+            <button type="button" class="chip sub-chip active" data-parent="apps" data-type="all" role="tab" aria-selected="true">All apps</button>
+            <button type="button" class="chip sub-chip" data-parent="apps" data-type="seo" role="tab" aria-selected="false">SEO &amp; Marketing</button>
+            <button type="button" class="chip sub-chip" data-parent="apps" data-type="business" role="tab" aria-selected="false">Business &amp; Market Data</button>
+            <button type="button" class="chip sub-chip" data-parent="apps" data-type="ai" role="tab" aria-selected="false">AI &amp; Productivity</button>
+            <button type="button" class="chip sub-chip" data-parent="apps" data-type="lifestyle" role="tab" aria-selected="false">Lifestyle</button>
+            <button type="button" class="chip sub-chip active" data-parent="games" data-type="all" role="tab" aria-selected="true">All games</button>
+            <button type="button" class="chip sub-chip" data-parent="games" data-type="puzzle" role="tab" aria-selected="false">Puzzle</button>
+            <button type="button" class="chip sub-chip" data-parent="games" data-type="arcade" role="tab" aria-selected="false">Arcade</button>
+            <button type="button" class="chip sub-chip" data-parent="games" data-type="casual" role="tab" aria-selected="false">Casual</button>
+          </div>
         </div>
 
         <!-- ===== Apps ===== -->
@@ -47,7 +58,7 @@
           </div>
           <div class="apps">
 
-            <div class="app-card" data-name="Keyword Research">
+            <div class="app-card" data-name="Keyword Research" data-type="seo" data-type-label="SEO & Marketing">
               <div class="row-info">
                 <h3 class="row-name">Keyword Research</h3>
                 <p class="row-dev">Open Youtube Keyword Tool • Dreamers and Doers</p>
@@ -55,7 +66,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.ytkeyword.research" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Open Amazon Keyword Research">
+            <div class="app-card" data-name="Open Amazon Keyword Research" data-type="seo" data-type-label="SEO & Marketing">
               <div class="row-info">
                 <h3 class="row-name">Open Amazon Keyword Research</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -63,7 +74,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.openamazon.keywordresearch" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Open Keyword Research Tool">
+            <div class="app-card" data-name="Open Keyword Research Tool" data-type="seo" data-type-label="SEO & Marketing">
               <div class="row-info">
                 <h3 class="row-name">Open Keyword Research Tool</h3>
                 <p class="row-dev">TOTALLY FREE KEYWORD RESEARCH TOOL • Dreamers and Doers</p>
@@ -71,7 +82,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Viral Score">
+            <div class="app-card" data-name="Viral Score" data-type="business" data-type-label="Business & Market Data">
               <div class="row-info">
                 <h3 class="row-name">Viral Score</h3>
                 <p class="row-dev">Medium Viral Score Tool • Dreamers and Doers</p>
@@ -79,7 +90,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.mediumviralscoretool.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="RedSpy • Marketplace Demand">
+            <div class="app-card" data-name="RedSpy • Marketplace Demand" data-type="business" data-type-label="Business & Market Data">
               <div class="row-info">
                 <h3 class="row-name">RedSpy • Marketplace Demand</h3>
                 <p class="row-dev">RedSpy: Redbubble Market Data • Dreamers and Doers</p>
@@ -87,7 +98,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.redspy.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Open Chat 4 All">
+            <div class="app-card" data-name="Open Chat 4 All" data-type="ai" data-type-label="AI & Productivity">
               <div class="row-info">
                 <h3 class="row-name">Open Chat 4 All</h3>
                 <p class="row-dev">Open Chat 4 All OPEN CLOUD LLM • Dreamers and Doers</p>
@@ -95,7 +106,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.develop.allchat" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Open 4 All Image Enlarger">
+            <div class="app-card" data-name="Open 4 All Image Enlarger" data-type="ai" data-type-label="AI & Productivity">
               <div class="row-info">
                 <h3 class="row-name">Open 4 All Image Enlarger</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -103,7 +114,7 @@
               <a href="https://play.google.com/store/apps/details?id=org.example.aiimageenlarger" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Focus Buddy Interval Timer">
+            <div class="app-card" data-name="Focus Buddy Interval Timer" data-type="ai" data-type-label="AI & Productivity">
               <div class="row-info">
                 <h3 class="row-name">Focus Buddy Interval Timer</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -111,7 +122,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Daily Bible">
+            <div class="app-card" data-name="Daily Bible" data-type="lifestyle" data-type-label="Lifestyle">
               <div class="row-info">
                 <h3 class="row-name">Daily Bible</h3>
                 <p class="row-dev">Bible First God First • Dreamers and Doers</p>
@@ -119,7 +130,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="MANGA PICK">
+            <div class="app-card" data-name="MANGA PICK" data-type="lifestyle" data-type-label="Lifestyle">
               <div class="row-info">
                 <h3 class="row-name">MANGA PICK</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -127,7 +138,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Wheel of Emotions app">
+            <div class="app-card" data-name="Wheel of Emotions app" data-type="lifestyle" data-type-label="Lifestyle">
               <div class="row-info">
                 <h3 class="row-name">Wheel of Emotions app</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -146,7 +157,7 @@
           </div>
           <div class="apps">
 
-            <div class="app-card" data-name="NumberFall: Merge Block Puzzle">
+            <div class="app-card" data-name="NumberFall: Merge Block Puzzle" data-type="puzzle" data-type-label="Puzzle">
               <div class="row-info">
                 <h3 class="row-name">NumberFall: Merge Block Puzzle</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -154,7 +165,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.numberfallmergeblockpuzzle.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Neon Smash Free Game">
+            <div class="app-card" data-name="Neon Smash Free Game" data-type="puzzle" data-type-label="Puzzle">
               <div class="row-info">
                 <h3 class="row-name">Neon Smash Free Game</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -162,7 +173,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.neonsmashfreegame.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Neon Blast: It All Free Game">
+            <div class="app-card" data-name="Neon Blast: It All Free Game" data-type="arcade" data-type-label="Arcade">
               <div class="row-info">
                 <h3 class="row-name">Neon Blast: It All Free Game</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -170,7 +181,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.neonblastitallfreegame.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Jump Baby Ghost">
+            <div class="app-card" data-name="Jump Baby Ghost" data-type="casual" data-type-label="Casual">
               <div class="row-info">
                 <h3 class="row-name">Jump Baby Ghost</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -178,7 +189,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.jumpbabyghost.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Genius Memory Pro">
+            <div class="app-card" data-name="Genius Memory Pro" data-type="puzzle" data-type-label="Puzzle">
               <div class="row-info">
                 <h3 class="row-name">Genius Memory Pro</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -186,7 +197,7 @@
               <a href="https://play.google.com/store/apps/details?id=com.geniusmemorypro.app" class="install">Install</a>
             </div>
 
-            <div class="app-card" data-name="Retro Bird Migration Game">
+            <div class="app-card" data-name="Retro Bird Migration Game" data-type="arcade" data-type-label="Arcade">
               <div class="row-info">
                 <h3 class="row-name">Retro Bird Migration Game</h3>
                 <p class="row-dev">Dreamers and Doers</p>
@@ -251,6 +262,6 @@
 
   </main>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>

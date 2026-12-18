@@ -5,7 +5,9 @@
 
   const cards = Array.from(document.querySelectorAll('.app-card'));
   const groups = Array.from(document.querySelectorAll('.category-group'));
-  const chips = Array.from(document.querySelectorAll('.chip'));
+  const chips = Array.from(document.querySelectorAll('#filter-chips .chip'));
+  const subChipRow = document.getElementById('filter-subchips');
+  const subChips = Array.from(document.querySelectorAll('#filter-subchips .sub-chip'));
   const searchInput = document.getElementById('app-search');
   const searchClear = document.getElementById('search-clear');
   const searchCount = document.getElementById('search-count');
@@ -14,7 +16,8 @@
      SEARCH + CATEGORY FILTER
      ======================================================= */
   groups.forEach(group => {
-    const count = group.querySelectorAll('.app-card').length;
+    const groupCards = Array.from(group.querySelectorAll('.app-card'));
+    const count = groupCards.length;
     const label = group.querySelector('.category-count');
     if (label) label.textContent = count + (count === 1 ? ' app' : ' apps');
 
@@ -25,6 +28,21 @@
       badge.textContent = count;
       chip.appendChild(badge);
     }
+
+    // Type counts for this group's sub-chips
+    const typeCounts = {};
+    groupCards.forEach(card => {
+      const t = card.dataset.type || '';
+      typeCounts[t] = (typeCounts[t] || 0) + 1;
+    });
+    subChips.forEach(sub => {
+      if (sub.dataset.parent !== group.dataset.category) return;
+      const n = sub.dataset.type === 'all' ? count : (typeCounts[sub.dataset.type] || 0);
+      const badge = document.createElement('span');
+      badge.className = 'chip-count';
+      badge.textContent = n;
+      sub.appendChild(badge);
+    });
   });
 
   const allChip = document.querySelector('.chip[data-filter="all"]');
@@ -42,11 +60,12 @@
     cardMeta.set(card, (
       card.dataset.name + ' ' +
       card.querySelector('.row-dev').textContent + ' ' +
-      category
+      category + ' ' +
+      (card.dataset.typeLabel || '')
     ).toLowerCase());
   });
 
-  const filterState = { category: 'all', query: '' };
+  const filterState = { category: 'all', type: 'all', query: '' };
 
   const applyFilters = () => {
     let visible = 0;
@@ -57,13 +76,21 @@
 
       group.querySelectorAll('.app-card').forEach(card => {
         const haystack = cardMeta.get(card) || '';
-        const match = groupMatches && (!filterState.query || haystack.indexOf(filterState.query) !== -1);
+        const typeMatches = filterState.category === 'all' ||
+          filterState.type === 'all' ||
+          card.dataset.type === filterState.type;
+        const match = groupMatches && typeMatches && (!filterState.query || haystack.indexOf(filterState.query) !== -1);
         card.hidden = !match;
         if (match) groupVisible++;
       });
 
       group.hidden = groupVisible === 0;
       visible += groupVisible;
+
+      const countLabel = group.querySelector('.category-count');
+      if (countLabel) {
+        countLabel.textContent = groupVisible + (groupVisible === 1 ? ' app' : ' apps');
+      }
     });
 
     if (searchCount) {
@@ -72,19 +99,44 @@
     }
   };
 
+  const paintSubChips = (parent, type) => {
+    subChips.forEach(sub => {
+      const show = parent !== 'all' && sub.dataset.parent === parent;
+      sub.hidden = !show;
+      const isActive = show && sub.dataset.type === type;
+      sub.classList.toggle('active', isActive);
+      sub.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    if (subChipRow) subChipRow.hidden = parent === 'all';
+  };
+
   const selectCategory = filter => {
     filterState.category = filter;
+    filterState.type = 'all';
     chips.forEach(chip => {
       const isActive = chip.dataset.filter === filter;
       chip.classList.toggle('active', isActive);
       chip.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
+    paintSubChips(filter, 'all');
+    applyFilters();
+  };
+
+  const selectType = type => {
+    filterState.type = type;
+    paintSubChips(filterState.category, type);
     applyFilters();
   };
 
   chips.forEach(chip => {
     chip.addEventListener('click', () => selectCategory(chip.dataset.filter));
   });
+
+  subChips.forEach(sub => {
+    sub.addEventListener('click', () => selectType(sub.dataset.type));
+  });
+
+  paintSubChips('all', 'all');
 
   if (searchInput) {
     searchInput.addEventListener('input', () => {
