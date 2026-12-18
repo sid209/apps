@@ -5,11 +5,8 @@ A lightweight, mobile-first promo page for the **Dreamers and Doers** app suite.
 ## Features
 
 - **17 free apps** in a single-column list with search and a sticky category filter:
-  - 🎯 SEO & Marketing (3)
-  - 📈 Business & Market Data (2)
-  - 🤖 AI & Productivity (3)
-  - 🎮 Games (6)
-  - 📚 Lifestyle (3)
+  - Apps (11)
+  - Games (6)
 - One app per row with name, developer, and a direct Google Play **Install** link
 - **Review form** with:
   - App selection

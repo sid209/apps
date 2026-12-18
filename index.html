@@ -7,7 +7,7 @@
   <title>Try the Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -34,18 +34,15 @@
         <div class="apps-toolbar">
           <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter apps by category">
             <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="chip" data-filter="seo" role="tab" aria-selected="false">SEO & Marketing</button>
-            <button type="button" class="chip" data-filter="business" role="tab" aria-selected="false">Business & Data</button>
-            <button type="button" class="chip" data-filter="ai" role="tab" aria-selected="false">AI & Productivity</button>
+            <button type="button" class="chip" data-filter="apps" role="tab" aria-selected="false">Apps</button>
             <button type="button" class="chip" data-filter="games" role="tab" aria-selected="false">Games</button>
-            <button type="button" class="chip" data-filter="lifestyle" role="tab" aria-selected="false">Lifestyle</button>
           </div>
         </div>
 
-        <!-- ===== SEO & Marketing ===== -->
-        <div class="category-group" data-category="seo">
+        <!-- ===== Apps ===== -->
+        <div class="category-group" data-category="apps">
           <div class="category-head">
-            <h2>SEO & Marketing</h2>
+            <h2>Apps</h2>
             <span class="category-count"></span>
           </div>
           <div class="apps">
@@ -74,17 +71,6 @@
               <a href="https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool" class="install">Install</a>
             </div>
 
-          </div>
-        </div>
-
-        <!-- ===== Business & Market Data ===== -->
-        <div class="category-group" data-category="business">
-          <div class="category-head">
-            <h2>Business & Market Data</h2>
-            <span class="category-count"></span>
-          </div>
-          <div class="apps">
-
             <div class="app-card" data-name="Viral Score">
               <div class="row-info">
                 <h3 class="row-name">Viral Score</h3>
@@ -100,17 +86,6 @@
               </div>
               <a href="https://play.google.com/store/apps/details?id=com.redspy.app" class="install">Install</a>
             </div>
-
-          </div>
-        </div>
-
-        <!-- ===== AI & Productivity ===== -->
-        <div class="category-group" data-category="ai">
-          <div class="category-head">
-            <h2>AI & Productivity</h2>
-            <span class="category-count"></span>
-          </div>
-          <div class="apps">
 
             <div class="app-card" data-name="Open Chat 4 All">
               <div class="row-info">
@@ -134,6 +109,30 @@
                 <p class="row-dev">Dreamers and Doers</p>
               </div>
               <a href="https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app" class="install">Install</a>
+            </div>
+
+            <div class="app-card" data-name="Daily Bible">
+              <div class="row-info">
+                <h3 class="row-name">Daily Bible</h3>
+                <p class="row-dev">Bible First God First • Dreamers and Doers</p>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Install</a>
+            </div>
+
+            <div class="app-card" data-name="MANGA PICK">
+              <div class="row-info">
+                <h3 class="row-name">MANGA PICK</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Install</a>
+            </div>
+
+            <div class="app-card" data-name="Wheel of Emotions app">
+              <div class="row-info">
+                <h3 class="row-name">Wheel of Emotions app</h3>
+                <p class="row-dev">Dreamers and Doers</p>
+              </div>
+              <a href="https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app" class="install">Install</a>
             </div>
 
           </div>
@@ -198,41 +197,6 @@
           </div>
         </div>
 
-        <!-- ===== Lifestyle ===== -->
-        <div class="category-group" data-category="lifestyle">
-          <div class="category-head">
-            <h2>Lifestyle</h2>
-            <span class="category-count"></span>
-          </div>
-          <div class="apps">
-
-            <div class="app-card" data-name="Daily Bible">
-              <div class="row-info">
-                <h3 class="row-name">Daily Bible</h3>
-                <p class="row-dev">Bible First God First • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="MANGA PICK">
-              <div class="row-info">
-                <h3 class="row-name">MANGA PICK</h3>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Wheel of Emotions app">
-              <div class="row-info">
-                <h3 class="row-name">Wheel of Emotions app</h3>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app" class="install">Install</a>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -269,7 +233,7 @@
 
           <div class="field">
             <label class="field-label" for="fb-text">Your review</label>
-            <textarea id="fb-text" class="field-input" rows="4" placeholder="What worked well? What should we improve?"></textarea>
+            <textarea id="fb-text" class="field-input" rows="4" placeholder="What worked well? What should we improve?" autocapitalize="sentences" enterkeyhint="done"></textarea>
           </div>
 
           <label class="check-field" for="fb-honest">
@@ -287,6 +251,6 @@
 
   </main>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
