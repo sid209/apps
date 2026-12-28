@@ -1,4 +1,244 @@
 {
-  "_help": "Add posts at the top of the array. Each post: text, optional tag (release | dev | news), optional app (name from the list), optional date (ISO, e.g. 2026-12-28T10:00:00). No posts = placeholder shown.",
-  "posts": []
+  "posts": [
+    {
+      "id": "research-0",
+      "text": "New on Google Play: Open Youtube Keyword Tool\nUnlock the power of YouTube SEO with the Free Youtube Keyword Tool.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Open Youtube Keyword Tool",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "keywordresearch-1",
+      "text": "New on Google Play: Open Amazon Keyword Research\nSearch and discover profitable Amazon keywords with AI-powered research and analysis. Find low-competition product keywords before you list.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Open Amazon Keyword Research",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "totallyfreekeywordresearchtool-2",
+      "text": "New on Google Play: Open Keyword Research Tool\nUnlock powerful search engine optimization data right from your phone.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Open Keyword Research Tool",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-3",
+      "text": "New on Google Play: Medium Viral Score Tool\nStruggling to figure out which article topics will resonate on Medium?\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Medium Viral Score Tool",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-4",
+      "text": "New on Google Play: RedSpy: Redbubble Market Data\nTrack Redbubble product demand, revenue, and marketplace trends.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "RedSpy: Redbubble Market Data",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "allchat-5",
+      "text": "New on Google Play: Open Chat 4 All\nUnlock the power of artificial intelligence right from your pocket.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Open Chat 4 All",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "aiimageenlarger-6",
+      "text": "New on Google Play: Open 4 All Image Enlarger\nTurn small, blurry, or pixelated pictures into crisp, high-resolution images in seconds.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Open 4 All Image Enlarger",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-7",
+      "text": "New on Google Play: Focus Buddy Interval Timer\nMeet Focus Buddy — your cozy productivity companion. Tired of rigid, stressful timers and boring countdowns?\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Focus Buddy Interval Timer",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "locallm-8",
+      "text": "New on Google Play: Purple Open LLM\nPurple Open LLM is your private AI workspace — chat on-device or with your own cloud key, build real project files with a coding agent, attach images…\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Purple Open LLM",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-9",
+      "text": "New on Google Play: MANGA PICK\nWelcome to MANGA PICK, your destination for discovering the best manga and anime recommendations. Love Japanese comics?\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "MANGA PICK",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "daily-10",
+      "text": "New on Google Play: Bible First God First\nBible First God First helps you build a daily routine around scripture, prayer, and reflection.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Bible First God First",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-11",
+      "text": "New on Google Play: Wheel of Emotions\nDo you ever find yourself feeling overwhelmed, anxious, or irritable without knowing exactly why? Wheel of Emotions helps you name what you feel.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Wheel of Emotions",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-12",
+      "text": "New on Google Play: NumberFall: Merge Block Puzzle\nWelcome to NumberFall: Merge Puzzle, a calm, addictive, and brain-teasing number matching game designed for pure focus.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "NumberFall: Merge Block Puzzle",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-13",
+      "text": "New on Google Play: Neon Smash Free Game\nLight up the grid and shatter your limits in Neon Smash, the high-octane arcade action game.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Neon Smash Free Game",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-14",
+      "text": "New on Google Play: Neon Blast It All Free Game\nWelcome to Neon Blast It All, the neon-themed bubble shooter that challenges your brain and dazzles your eyes.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Neon Blast It All Free Game",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-15",
+      "text": "New on Google Play: Genius Memory Pro\nUnlock your full mental potential with Genius Memory Pro, a brain-training memory game designed to sharpen recall and focus.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Genius Memory Pro",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-16",
+      "text": "New on Google Play: Retro Bird Migration Game\nEmbark on a peaceful, nostalgic pixel-art adventure in Retro Bird Migration Game.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Retro Bird Migration Game",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-17",
+      "text": "New on Google Play: Jump Baby Ghost\nTest your reflexes in a fast-paced vertical platformer.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Jump Baby Ghost",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-18",
+      "text": "New on Google Play: Planet Chaser\nReady for a 60-second cosmic reflex challenge? Step into Planet Chaser, a fast-paced arcade reaction game.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Planet Chaser",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-19",
+      "text": "New on Google Play: Dot Circles\nDot Circles is a fast native Android conversation app.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Dot Circles",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-20",
+      "text": "New on Google Play: LLM Ranker\nLLM Ranker is a mobile leaderboard for open-weight and closed language models.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "LLM Ranker",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-21",
+      "text": "New on Google Play: Mosquito Repellent\nTired of mosquitoes ruining your evening?\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Mosquito Repellent",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "app-22",
+      "text": "New on Google Play: PixyPhoneCare: Storage Cleaner\nPixyPhoneCare keeps your phone storage free and organized.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "PixyPhoneCare: Storage Cleaner",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    },
+    {
+      "id": "downloader-23",
+      "text": "New on Google Play: Everything Fast Downloader\nEverything Fast Downloader is a fast, browser-based download manager that puts every kind of download in one place.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "tag": "release",
+      "app": "Everything Fast Downloader",
+      "date": "2026-12-28T09:00:00",
+      "likes": 0,
+      "retweets": 0,
+      "replies": []
+    }
+  ]
 }

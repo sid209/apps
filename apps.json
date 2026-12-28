@@ -1,0 +1,196 @@
+{
+  "apps": [
+    {
+      "name": "Open Youtube Keyword Tool",
+      "pkg": "com.ytkeyword.research",
+      "category": "Business",
+      "rating": "50+",
+      "desc": "Unlock the power of YouTube SEO with the Free Youtube Keyword Tool. Designed for creators, marketers, and businesses who want to rank videos and reach a bigger audience.",
+      "url": "https://play.google.com/store/apps/details?id=com.ytkeyword.research"
+    },
+    {
+      "name": "Open Amazon Keyword Research",
+      "pkg": "com.openamazon.keywordresearch",
+      "category": "Business",
+      "rating": "",
+      "desc": "Search and discover profitable Amazon keywords with AI-powered research and analysis. Find low-competition product keywords before you list.",
+      "url": "https://play.google.com/store/apps/details?id=com.openamazon.keywordresearch"
+    },
+    {
+      "name": "Open Keyword Research Tool",
+      "pkg": "com.totallyfreekeywordresearchtool",
+      "category": "Productivity",
+      "rating": "10+",
+      "desc": "Unlock powerful search engine optimization data right from your phone. Keyword Planner & SEO Tools gives digital marketers search volume, competition, and keyword ideas on the go.",
+      "url": "https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool"
+    },
+    {
+      "name": "Medium Viral Score Tool",
+      "pkg": "com.mediumviralscoretool.app",
+      "category": "Business",
+      "rating": "0+",
+      "desc": "Struggling to figure out which article topics will resonate on Medium? Meet redspy, the topic intelligence and viral scoring app built for Medium writers, bloggers, and content creators.\n\nStop guessing what your audience wants to read. Analyze any article topic or headline in a 5-second scan to predict its performance potential before you write a single word.\n\nKey features:\nInstant Viral Score — a 0–100 score for how likely a topic is to capture attention.\nTrend Velocity — how hot and fast your topic is trending.\nEmotion Pulse — the emotional resonance of a headline or concept.\nShareability Index — how likely readers are to share your piece.\nLightning fast — a clean, minimalist 5-second workflow.\n\nDownload redspy today and turn your ideas into viral hits.",
+      "url": "https://play.google.com/store/apps/details?id=com.mediumviralscoretool.app"
+    },
+    {
+      "name": "RedSpy: Redbubble Market Data",
+      "pkg": "com.redspy.app",
+      "category": "Business",
+      "rating": "",
+      "desc": "Track Redbubble product demand, revenue, and marketplace trends. RedSpy gives print-on-demand sellers the market data they need to find winning designs and price with confidence.",
+      "url": "https://play.google.com/store/apps/details?id=com.redspy.app"
+    },
+    {
+      "name": "Open Chat 4 All",
+      "pkg": "com.develop.allchat",
+      "category": "Productivity",
+      "rating": "10+",
+      "desc": "Unlock the power of artificial intelligence right from your pocket. Open Chat 4 All is a versatile, fast, and free AI chat app — ask questions, write, brainstorm, and explore ideas with an open cloud LLM.\n\nKey features:\nChat with a powerful AI assistant on any topic.\nWrite, edit, summarize, and translate text.\nBrainstorm ideas and get help with code.\nFast, clean, and easy to use.\nFree to download and start chatting.\n\nTry Open Chat 4 All and put an AI assistant in your pocket.",
+      "url": "https://play.google.com/store/apps/details?id=com.develop.allchat"
+    },
+    {
+      "name": "Open 4 All Image Enlarger",
+      "pkg": "org.example.aiimageenlarger",
+      "category": "Productivity",
+      "rating": "",
+      "desc": "Turn small, blurry, or pixelated pictures into crisp, high-resolution images in seconds. Open 4 All Image Enlarger uses smart upscaling technology to increase image size while keeping details sharp.\n\nKey features:\nUpscale photos by several times without losing quality.\nSharpen blurry textures and edges.\nClean, simple interface — pick an image and enlarge it.\nGreat for product photos, print, and old pictures.\n\nGive your photos new life with one tap.",
+      "url": "https://play.google.com/store/apps/details?id=org.example.aiimageenlarger"
+    },
+    {
+      "name": "Focus Buddy Interval Timer",
+      "pkg": "com.focusbuddyintervaltimer.app",
+      "category": "Productivity",
+      "rating": "1+",
+      "desc": "Meet Focus Buddy — your cozy productivity companion. Tired of rigid, stressful timers and boring countdowns? Focus Buddy turns work, study sessions, and daily routines into calm, encouraging moments.\n\nWhy you’ll love it:\nCute buddy companions to keep you company while you focus.\nFlexible interval timers for custom focus and break durations — perfect for Pomodoro, studying, reading, or stretching.\nCalm, distraction-free design with soft colours.\nSoothing ambience and gentle chime alerts.\nProgress stats that build consistent habits without pressure.\n\nStart a session in one tap and enjoy cozy productivity.",
+      "url": "https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app"
+    },
+    {
+      "name": "Purple Open LLM",
+      "pkg": "com.megallm.locallm",
+      "category": "Productivity",
+      "rating": "5+",
+      "desc": "Purple Open LLM is your private AI workspace — chat on-device or with your own cloud key, build real project files with a coding agent, attach images and documents, and research the web with cited sources.\n\nNo account. No developer API key. Your keys and chats stay on your phone.\n\nOn-device & private: run local models securely without sending data anywhere.\nBring your own key: connect to cloud models when you want more power.\nCoding agent: generate and edit project files.\nAttachments and web research with sources.\n\nPrivate, flexible AI that works the way you do.",
+      "url": "https://play.google.com/store/apps/details?id=com.megallm.locallm"
+    },
+    {
+      "name": "MANGA PICK",
+      "pkg": "com.mangapick.app",
+      "category": "Entertainment",
+      "rating": "10+",
+      "desc": "Welcome to MANGA PICK, your destination for discovering the best manga and anime recommendations. Love Japanese comics? MANGA PICK curates top titles across every genre, from action and adventure to romance and slice of life.\n\nKey features:\nManga recommendation engine that learns your tastes.\nBrowse thousands of titles with ratings, reviews, and synopses.\nTrack your progress with chapter bookmarks and reading status.\nExplore trending manga and discover hidden gems.\nSave favourites to a personal library.\n\nDownload now and start your manga journey.",
+      "url": "https://play.google.com/store/apps/details?id=com.mangapick.app"
+    },
+    {
+      "name": "Bible First God First",
+      "pkg": "com.biblefirstgodfirst.daily",
+      "category": "Books & Reference",
+      "rating": "1+",
+      "desc": "Bible First God First helps you build a daily routine around scripture, prayer, and reflection. Put God’s Word first with daily verses, devotional readings, and a simple way to keep your faith consistent.",
+      "url": "https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily"
+    },
+    {
+      "name": "Wheel of Emotions",
+      "pkg": "com.wheelofemotionapp.app",
+      "category": "Productivity",
+      "rating": "10+",
+      "desc": "Do you ever find yourself feeling overwhelmed, anxious, or irritable without knowing exactly why? Wheel of Emotions helps you name what you feel.\n\nKey features:\nSpin the wheel to identify and explore emotions.\nUnderstand what each emotion means and what triggers it.\nTrack how you feel over time.\nSimple, calming, and easy to use.\n\nBuild emotional awareness one spin at a time.",
+      "url": "https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app"
+    },
+    {
+      "name": "NumberFall: Merge Block Puzzle",
+      "pkg": "com.numberfallmergeblockpuzzle.app",
+      "category": "Puzzle",
+      "rating": "10+",
+      "desc": "Welcome to NumberFall: Merge Puzzle, a calm, addictive, and brain-teasing number matching game designed for pure focus. Drop blocks, merge matching numbers, and chase your best score.\n\nKey features:\nSimple one-thumb controls that are easy to learn.\nEndless levels that get more challenging.\nA relaxing puzzle pace for short breaks or long sessions.\nClean, minimal design.\n\nTest your logic and see how far you can go.",
+      "url": "https://play.google.com/store/apps/details?id=com.numberfallmergeblockpuzzle.app"
+    },
+    {
+      "name": "Neon Smash Free Game",
+      "pkg": "com.neonsmashfreegame.app",
+      "category": "Action",
+      "rating": "1+",
+      "desc": "Light up the grid and shatter your limits in Neon Smash, the high-octane arcade action game. Dive into a vibrant, synthwave-infused world where lightning-fast reflexes meet satisfying brick-smashing mayhem.\n\nKey features:\nFast-paced arcade gameplay with one-thumb controls.\nDynamic power-ups: lasers, bombs, multi-ball splitters, and time-freezers.\nRetrowave and synthwave soundtrack with pulsing neon visuals.\nGlobal leaderboards, achievements, and hundreds of levels.\nUnlock neon trails, custom balls, and visual themes.\nPlay offline anytime.\n\nDownload Neon Smash for free today.",
+      "url": "https://play.google.com/store/apps/details?id=com.neonsmashfreegame.app"
+    },
+    {
+      "name": "Neon Blast It All Free Game",
+      "pkg": "com.neonblastitallfreegame.app",
+      "category": "Action",
+      "rating": "1+",
+      "desc": "Welcome to Neon Blast It All, the neon-themed bubble shooter that challenges your brain and dazzles your eyes. Aim, match, and pop glowing bubbles through colourful levels.",
+      "url": "https://play.google.com/store/apps/details?id=com.neonblastitallfreegame.app"
+    },
+    {
+      "name": "Genius Memory Pro",
+      "pkg": "com.geniusmemorypro.app",
+      "category": "Educational",
+      "rating": "1+",
+      "desc": "Unlock your full mental potential with Genius Memory Pro, a brain-training memory game designed to sharpen recall and focus.\n\nKey features:\nFun memory challenges with numbers, patterns, and sequences.\nGradually harder levels that grow with you.\nQuick daily workouts that keep your mind sharp.\nProgress tracking so you can see yourself improve.\n\nTrain your brain one game at a time.",
+      "url": "https://play.google.com/store/apps/details?id=com.geniusmemorypro.app"
+    },
+    {
+      "name": "Retro Bird Migration Game",
+      "pkg": "com.retrobirdmigrationgame.app",
+      "category": "Casual",
+      "rating": "1+",
+      "desc": "Embark on a peaceful, nostalgic pixel-art adventure in Retro Bird Migration Game. Take flight as the leader of your flock and guide it through changing skies, dodging obstacles along the way.\n\nKey features:\nCharming retro pixel art and a calm soundtrack.\nSimple tap controls that are easy to pick up.\nEndless play with increasing challenges.\nA relaxing, feel-good game for any age.\n\nSpread your wings and start the migration.",
+      "url": "https://play.google.com/store/apps/details?id=com.retrobirdmigrationgame.app"
+    },
+    {
+      "name": "Jump Baby Ghost",
+      "pkg": "com.jumpbabyghost.app",
+      "category": "Casual",
+      "rating": "",
+      "desc": "Test your reflexes in a fast-paced vertical platformer. In Jump Baby Ghost, you control a nimble spirit navigating through mysterious nighttime realms — jump, dodge, and climb as high as you can.",
+      "url": "https://play.google.com/store/apps/details?id=com.jumpbabyghost.app"
+    },
+    {
+      "name": "Planet Chaser",
+      "pkg": "com.planetchaser.app",
+      "category": "Action",
+      "rating": "0+",
+      "desc": "Ready for a 60-second cosmic reflex challenge? Step into Planet Chaser, a fast-paced arcade reaction game. Dodge obstacles, collect planets, and beat your best score in quick, addictive rounds.\n\nKey features:\nOne-tap controls, instant fun.\nShort 60-second rounds — perfect for a quick break.\nSimple graphics with a cosmic theme.\nEndless replayability.\n\nChase the planets and see how far you can get.",
+      "url": "https://play.google.com/store/apps/details?id=com.planetchaser.app"
+    },
+    {
+      "name": "Dot Circles",
+      "pkg": "com.dotcircles.app",
+      "category": "Social",
+      "rating": "0+",
+      "desc": "Dot Circles is a fast native Android conversation app. It opens a live community forum inside a fullscreen app, so you can jump into discussions and connect with people who share your interests.",
+      "url": "https://play.google.com/store/apps/details?id=com.dotcircles.app"
+    },
+    {
+      "name": "LLM Ranker",
+      "pkg": "com.llmranker.app",
+      "category": "Tools",
+      "rating": "1+",
+      "desc": "LLM Ranker is a mobile leaderboard for open-weight and closed language models. It turns benchmark scores into a clear ranking, so you can compare models at a glance and pick the right one for your work.",
+      "url": "https://play.google.com/store/apps/details?id=com.llmranker.app"
+    },
+    {
+      "name": "Mosquito Repellent",
+      "pkg": "com.mosquitorepellent.app",
+      "category": "Tools",
+      "rating": "10+",
+      "desc": "Tired of mosquitoes ruining your evening? Mosquito Repellent generates a steady ultrasonic tone directly from your phone to help keep mosquitoes away — no sprays, no mess.\n\nKey features:\nSimple one-tap control.\nAdjustable frequency.\nRuns in the background.\nWorks offline.\n\nA handy companion for evenings outdoors.",
+      "url": "https://play.google.com/store/apps/details?id=com.mosquitorepellent.app"
+    },
+    {
+      "name": "PixyPhoneCare: Storage Cleaner",
+      "pkg": "com.storagesweeper.app",
+      "category": "Tools",
+      "rating": "1+",
+      "desc": "PixyPhoneCare keeps your phone storage free and organized. When your device needs space, it sweeps away junk, temporary files, and clutter so your phone stays fast and clean.\n\nKey features:\nFind large files and junk quickly.\nFree up storage with a tap.\nSimple, friendly interface.\nKeep your phone running smoothly.\n\nLet PixyPhoneCare tidy up your phone.",
+      "url": "https://play.google.com/store/apps/details?id=com.storagesweeper.app"
+    },
+    {
+      "name": "Everything Fast Downloader",
+      "pkg": "com.fasttorrent.downloader",
+      "category": "Productivity",
+      "rating": "5+",
+      "desc": "Everything Fast Downloader is a fast, browser-based download manager that puts every kind of download in one place. Grab files, videos, and more with a clean built-in browser and quick downloads.",
+      "url": "https://play.google.com/store/apps/details?id=com.fasttorrent.downloader"
+    }
+  ]
+}
