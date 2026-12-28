@@ -7,7 +7,7 @@
   <title>Dreamers and Doers — Updates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -48,18 +48,7 @@
           </span>
           <span>News</span>
         </button>
-        <button type="button" class="side-link" data-tab="apps">
-          <span class="side-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
-          </span>
-          <span>Our apps</span>
-        </button>
       </nav>
-
-      <a class="side-cta" href="#apps">
-        <span class="side-cta-title">Try our other free apps</span>
-        <span class="side-cta-sub">Test for 7 days, then share feedback</span>
-      </a>
 
       <p class="side-foot">Dreamers and Doers<br>Independent app studio</p>
     </aside>
@@ -89,205 +78,6 @@
       <section class="empty-card" id="empty-state" hidden>
         <h2>No posts yet</h2>
         <p>Release notes and development updates will appear here as soon as they are posted.</p>
-        <a class="btn" href="#apps">Browse our apps</a>
-      </section>
-
-      <!-- ===== Apps ===== -->
-      <section class="apps-block" id="apps" aria-label="Our apps">
-        <div class="apps-head">
-          <h2>Our apps</h2>
-          <span class="apps-count" id="apps-count"></span>
-        </div>
-
-        <div class="search-row">
-          <div class="search-box">
-            <input type="search" id="app-search" class="search-input" placeholder="Search apps…" aria-label="Search apps" autocomplete="off" enterkeyhint="search">
-            <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>×</button>
-          </div>
-          <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="true" aria-controls="filter-panel">
-            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h12l-4.6 5.4v4.1L6.6 14V8.4L2 3z"/></svg>
-            Filters
-            <span class="filter-badge" id="filter-badge" hidden></span>
-          </button>
-        </div>
-
-        <div class="filter-panel" id="filter-panel">
-          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter apps by category">
-            <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button type="button" class="chip" data-filter="apps" role="tab" aria-selected="false">Apps</button>
-            <button type="button" class="chip" data-filter="games" role="tab" aria-selected="false">Games</button>
-          </div>
-          <div class="filter-chips sub-chips" id="filter-subchips" role="tablist" aria-label="Filter by type" hidden>
-            <button type="button" class="chip sub-chip active" data-parent="apps" data-type="all" role="tab" aria-selected="true">All apps</button>
-            <button type="button" class="chip sub-chip" data-parent="apps" data-type="seo" role="tab" aria-selected="false">SEO &amp; Marketing</button>
-            <button type="button" class="chip sub-chip" data-parent="apps" data-type="business" role="tab" aria-selected="false">Business &amp; Market Data</button>
-            <button type="button" class="chip sub-chip" data-parent="apps" data-type="ai" role="tab" aria-selected="false">AI &amp; Productivity</button>
-            <button type="button" class="chip sub-chip" data-parent="apps" data-type="lifestyle" role="tab" aria-selected="false">Lifestyle</button>
-            <button type="button" class="chip sub-chip active" data-parent="games" data-type="all" role="tab" aria-selected="true">All games</button>
-            <button type="button" class="chip sub-chip" data-parent="games" data-type="puzzle" role="tab" aria-selected="false">Puzzle</button>
-            <button type="button" class="chip sub-chip" data-parent="games" data-type="arcade" role="tab" aria-selected="false">Arcade</button>
-            <button type="button" class="chip sub-chip" data-parent="games" data-type="casual" role="tab" aria-selected="false">Casual</button>
-          </div>
-        </div>
-
-        <p class="search-count" id="search-count">17 apps</p>
-
-        <div class="category-group" data-category="apps">
-          <div class="category-head">
-            <h3>Apps</h3>
-            <span class="category-count"></span>
-          </div>
-          <div class="apps">
-
-            <div class="app-card" data-name="Keyword Research" data-type="seo" data-type-label="SEO & Marketing">
-              <div class="row-info">
-                <h4 class="row-name">Keyword Research</h4>
-                <p class="row-dev">Open Youtube Keyword Tool • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.ytkeyword.research" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Open Amazon Keyword Research" data-type="seo" data-type-label="SEO & Marketing">
-              <div class="row-info">
-                <h4 class="row-name">Open Amazon Keyword Research</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.openamazon.keywordresearch" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Open Keyword Research Tool" data-type="seo" data-type-label="SEO & Marketing">
-              <div class="row-info">
-                <h4 class="row-name">Open Keyword Research Tool</h4>
-                <p class="row-dev">TOTALLY FREE KEYWORD RESEARCH TOOL • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.totallyfreekeywordresearchtool" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Viral Score" data-type="business" data-type-label="Business & Market Data">
-              <div class="row-info">
-                <h4 class="row-name">Viral Score</h4>
-                <p class="row-dev">Medium Viral Score Tool • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.mediumviralscoretool.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="RedSpy • Marketplace Demand" data-type="business" data-type-label="Business & Market Data">
-              <div class="row-info">
-                <h4 class="row-name">RedSpy • Marketplace Demand</h4>
-                <p class="row-dev">RedSpy: Redbubble Market Data • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.redspy.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Open Chat 4 All" data-type="ai" data-type-label="AI & Productivity">
-              <div class="row-info">
-                <h4 class="row-name">Open Chat 4 All</h4>
-                <p class="row-dev">Open Chat 4 All OPEN CLOUD LLM • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.develop.allchat" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Open 4 All Image Enlarger" data-type="ai" data-type-label="AI & Productivity">
-              <div class="row-info">
-                <h4 class="row-name">Open 4 All Image Enlarger</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=org.example.aiimageenlarger" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Focus Buddy Interval Timer" data-type="ai" data-type-label="AI & Productivity">
-              <div class="row-info">
-                <h4 class="row-name">Focus Buddy Interval Timer</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.focusbuddyintervaltimer.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Daily Bible" data-type="lifestyle" data-type-label="Lifestyle">
-              <div class="row-info">
-                <h4 class="row-name">Daily Bible</h4>
-                <p class="row-dev">Bible First God First • Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.biblefirstgodfirst.daily" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="MANGA PICK" data-type="lifestyle" data-type-label="Lifestyle">
-              <div class="row-info">
-                <h4 class="row-name">MANGA PICK</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.mangapick.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Wheel of Emotions app" data-type="lifestyle" data-type-label="Lifestyle">
-              <div class="row-info">
-                <h4 class="row-name">Wheel of Emotions app</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.wheelofemotionapp.app" class="install">Install</a>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="category-group" data-category="games">
-          <div class="category-head">
-            <h3>Games</h3>
-            <span class="category-count"></span>
-          </div>
-          <div class="apps">
-
-            <div class="app-card" data-name="NumberFall: Merge Block Puzzle" data-type="puzzle" data-type-label="Puzzle">
-              <div class="row-info">
-                <h4 class="row-name">NumberFall: Merge Block Puzzle</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.numberfallmergeblockpuzzle.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Neon Smash Free Game" data-type="puzzle" data-type-label="Puzzle">
-              <div class="row-info">
-                <h4 class="row-name">Neon Smash Free Game</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.neonsmashfreegame.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Neon Blast: It All Free Game" data-type="arcade" data-type-label="Arcade">
-              <div class="row-info">
-                <h4 class="row-name">Neon Blast: It All Free Game</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.neonblastitallfreegame.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Jump Baby Ghost" data-type="casual" data-type-label="Casual">
-              <div class="row-info">
-                <h4 class="row-name">Jump Baby Ghost</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.jumpbabyghost.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Genius Memory Pro" data-type="puzzle" data-type-label="Puzzle">
-              <div class="row-info">
-                <h4 class="row-name">Genius Memory Pro</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.geniusmemorypro.app" class="install">Install</a>
-            </div>
-
-            <div class="app-card" data-name="Retro Bird Migration Game" data-type="arcade" data-type-label="Arcade">
-              <div class="row-info">
-                <h4 class="row-name">Retro Bird Migration Game</h4>
-                <p class="row-dev">Dreamers and Doers</p>
-              </div>
-              <a href="https://play.google.com/store/apps/details?id=com.retrobirdmigrationgame.app" class="install">Install</a>
-            </div>
-
-          </div>
-        </div>
-
       </section>
 
     </main>
@@ -299,9 +89,8 @@
         <p>We build small, free, useful Android apps. Follow this feed for new releases and what we’re working on.</p>
       </div>
       <div class="side-card">
-        <h2>Try our apps</h2>
-        <p>Install an app, test it for at least <strong>7 days</strong>, then share your honest feedback.</p>
-        <a class="btn btn-sm" href="#apps">Browse apps</a>
+        <h2>Tags</h2>
+        <p>Posts tagged <strong>Release</strong> are shipped updates. <strong>Development</strong> posts are what we’re building next.</p>
       </div>
     </aside>
 
@@ -327,14 +116,14 @@
       </span>
       <span>Dev</span>
     </button>
-    <button type="button" class="bn-item" data-tab="apps">
+    <button type="button" class="bn-item" data-tab="news">
       <span class="bn-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H4zM17 9h3v7a3 3 0 0 1-3 3M7 9h7M7 13h7M7 17h4"/></svg>
       </span>
-      <span>Apps</span>
+      <span>News</span>
     </button>
   </nav>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
 </body>
 </html>
