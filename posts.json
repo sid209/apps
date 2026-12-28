@@ -1,0 +1,4 @@
+{
+  "_help": "Add posts at the top of the array. Each post: text, optional tag (release | dev | news), optional app (name from the list), optional date (ISO, e.g. 2026-12-28T10:00:00). No posts = placeholder shown.",
+  "posts": []
+}

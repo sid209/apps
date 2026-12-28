@@ -1,8 +1,21 @@
-/* ===== Dreamers and Doers — app list + review form ===== */
+/* ===== Dreamers and Doers — updates feed + apps list ===== */
 
 (function () {
-  const MIN_TEST_DAYS = 7; // Reviews only accepted after 1 week of testing
+  /* =======================================================
+     HELPERS
+     ======================================================= */
+  const esc = str => String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
+  const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const TAG_LABELS = { release: 'Release', dev: 'Development', news: 'News' };
+  const TAG_CLASSES = { release: 'is-release', dev: 'is-dev', news: 'is-news' };
+
+  /* =======================================================
+     APPS (directory used for post app cards)
+     ======================================================= */
   const cards = Array.from(document.querySelectorAll('.app-card'));
   const groups = Array.from(document.querySelectorAll('.category-group'));
   const chips = Array.from(document.querySelectorAll('#filter-chips .chip'));
@@ -11,13 +24,33 @@
   const filterToggle = document.getElementById('filter-toggle');
   const filterPanel = document.getElementById('filter-panel');
   const filterBadge = document.getElementById('filter-badge');
-  const activeFilterEl = document.getElementById('active-filter');
   const searchInput = document.getElementById('app-search');
   const searchClear = document.getElementById('search-clear');
   const searchCount = document.getElementById('search-count');
+  const appsCount = document.getElementById('apps-count');
+
+  const appIndex = new Map(); // lowercase name -> { name, url }
+  cards.forEach(card => {
+    const link = card.querySelector('.install');
+    appIndex.set(card.dataset.name.toLowerCase(), {
+      name: card.dataset.name,
+      url: link ? link.getAttribute('href') : '',
+    });
+  });
+
+  const findApp = name => {
+    if (!name) return null;
+    const key = String(name).toLowerCase();
+    if (appIndex.has(key)) return appIndex.get(key);
+    // partial match fallback
+    for (const entry of appIndex.values()) {
+      if (entry.name.toLowerCase().indexOf(key) !== -1) return entry;
+    }
+    return null;
+  };
 
   /* =======================================================
-     SEARCH + CATEGORY FILTER
+     SEARCH + CATEGORY FILTER (apps)
      ======================================================= */
   groups.forEach(group => {
     const groupCards = Array.from(group.querySelectorAll('.app-card'));
@@ -33,7 +66,6 @@
       chip.appendChild(badge);
     }
 
-    // Type counts for this group's sub-chips
     const typeCounts = {};
     groupCards.forEach(card => {
       const t = card.dataset.type || '';
@@ -58,13 +90,9 @@
   }
 
   const cardMeta = new Map();
-  const typeLabels = {};
   cards.forEach(card => {
     const group = card.closest('.category-group');
     const category = group ? group.dataset.category : '';
-    if (card.dataset.type && card.dataset.typeLabel) {
-      typeLabels[card.dataset.type] = card.dataset.typeLabel;
-    }
     cardMeta.set(card, (
       card.dataset.name + ' ' +
       card.querySelector('.row-dev').textContent + ' ' +
@@ -77,27 +105,12 @@
 
   const updateFilterUI = () => {
     const activeCount = (filterState.category !== 'all' ? 1 : 0) + (filterState.type !== 'all' ? 1 : 0);
-
     if (filterBadge) {
       filterBadge.hidden = activeCount === 0;
       filterBadge.textContent = activeCount;
     }
     if (filterToggle) {
       filterToggle.classList.toggle('has-filter', activeCount > 0);
-    }
-    if (activeFilterEl) {
-      if (activeCount === 0) {
-        activeFilterEl.hidden = true;
-        activeFilterEl.textContent = '';
-      } else {
-        let text = filterState.category === 'apps' ? 'Apps' : (filterState.category === 'games' ? 'Games' : '');
-        if (filterState.type !== 'all') {
-          const label = typeLabels[filterState.type] || filterState.type;
-          text = text ? text + ' › ' + label : label;
-        }
-        activeFilterEl.textContent = text;
-        activeFilterEl.hidden = false;
-      }
     }
   };
 
@@ -131,7 +144,9 @@
       searchCount.textContent = visible + (visible === 1 ? ' app' : ' apps') +
         (filterState.query ? ' found' : '');
     }
-
+    if (appsCount) {
+      appsCount.textContent = visible + ' of ' + cards.length;
+    }
     updateFilterUI();
   };
 
@@ -164,15 +179,9 @@
     applyFilters();
   };
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => selectCategory(chip.dataset.filter));
-  });
+  chips.forEach(chip => chip.addEventListener('click', () => selectCategory(chip.dataset.filter)));
+  subChips.forEach(sub => sub.addEventListener('click', () => selectType(sub.dataset.type)));
 
-  subChips.forEach(sub => {
-    sub.addEventListener('click', () => selectType(sub.dataset.type));
-  });
-
-  // Filters are an optional add-on: opened on demand by the user
   if (filterToggle && filterPanel) {
     filterToggle.addEventListener('click', () => {
       const open = filterPanel.hidden;
@@ -180,8 +189,6 @@
       filterToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
-
-  paintSubChips('all', 'all');
 
   if (searchInput) {
     searchInput.addEventListener('input', () => {
@@ -208,120 +215,175 @@
         applyFilters();
       }
     });
+
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') searchInput.blur();
+    });
   }
 
+  paintSubChips('all', 'all');
   applyFilters();
 
   /* =======================================================
-     REVIEW FORM
+     FEED (posts from posts.json)
      ======================================================= */
-  const form = document.getElementById('feedback-form');
-  if (!form) return;
+  const postList = document.getElementById('post-list');
+  const emptyState = document.getElementById('empty-state');
+  const feedTabs = Array.from(document.querySelectorAll('.feed-tab'));
+  const sideLinks = Array.from(document.querySelectorAll('.side-link'));
+  const bottomNav = Array.from(document.querySelectorAll('.bn-item'));
 
-  const appSelect = document.getElementById('fb-app');
-  const daysInput = document.getElementById('fb-days');
-  const daysHint = document.getElementById('fb-days-hint');
-  const textInput = document.getElementById('fb-text');
-  const starWrap = document.getElementById('fb-stars');
-  const errorEl = document.getElementById('fb-error');
-  const successEl = document.getElementById('fb-success');
-  const honestCheck = document.getElementById('fb-honest');
-  let rating = 0;
+  let allPosts = [];
+  let activeTab = 'all';
 
-  // Populate the app dropdown from the list
-  cards.forEach(card => {
-    const opt = document.createElement('option');
-    opt.value = card.dataset.name;
-    opt.textContent = card.dataset.name;
-    appSelect.appendChild(opt);
-  });
-
-  // Star picker
-  const stars = starWrap.querySelectorAll('.star');
-  const paintStars = value => {
-    stars.forEach(s => {
-      const v = Number(s.dataset.value);
-      s.classList.toggle('active', v <= value);
-      s.setAttribute('aria-checked', v === value ? 'true' : 'false');
+  const formatDate = iso => {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const sameYear = d.getFullYear() === new Date().getFullYear();
+    return d.toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      ...(sameYear ? {} : { year: 'numeric' }),
     });
   };
 
-  stars.forEach(star => {
-    star.addEventListener('click', () => {
-      rating = Number(star.dataset.value);
-      paintStars(rating);
-    });
-    star.addEventListener('mouseenter', () => paintStars(Number(star.dataset.value)));
+  // Escape text, then turn bare URLs into links
+  const linkify = text => esc(text).replace(/(https?:\/\/[^\s<]+)/g, url => {
+    const clean = url.replace(/[.,;:!?)]+$/, '');
+    const trail = url.slice(clean.length);
+    return '<a href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + '</a>' + trail;
   });
-  starWrap.addEventListener('mouseleave', () => paintStars(rating));
 
-  // Live testing-days hint
-  const updateDaysHint = () => {
-    const days = parseInt(daysInput.value, 10);
-    daysHint.classList.remove('ok', 'warn');
+  const renderPosts = () => {
+    if (!postList) return;
+    postList.innerHTML = '';
 
-    if (!days || isNaN(days)) {
-      daysHint.textContent = 'Minimum ' + MIN_TEST_DAYS + ' days of testing required before feedback.';
-    } else if (days < MIN_TEST_DAYS) {
-      daysHint.textContent = (MIN_TEST_DAYS - days) + ' more day' + (MIN_TEST_DAYS - days === 1 ? '' : 's') +
-        ' of testing needed (minimum ' + MIN_TEST_DAYS + ' days).';
-      daysHint.classList.add('warn');
+    const shown = allPosts.filter(p => activeTab === 'all' || p.tag === activeTab);
+
+    if (!allPosts.length) {
+      if (emptyState) emptyState.hidden = false;
+      postList.hidden = true;
+      return;
+    }
+    if (emptyState) emptyState.hidden = true;
+    postList.hidden = false;
+
+    if (!shown.length) {
+      const end = document.createElement('p');
+      end.className = 'feed-end';
+      end.textContent = 'No ' + (TAG_LABELS[activeTab] || '').toLowerCase() + ' updates yet.';
+      postList.appendChild(end);
+      return;
+    }
+
+    shown.forEach(post => {
+      const article = document.createElement('article');
+      article.className = 'post';
+
+      let html = '<div class="post-avatar" aria-hidden="true">D</div><div class="post-body">';
+      html += '<div class="post-meta">' +
+        '<span class="post-name">Dreamers and Doers</span>' +
+        '<span class="post-handle">@dreamersanddoers</span>' +
+        '<span class="post-dot">·</span>' +
+        '<span class="post-time">' + esc(post.timeText || formatDate(post.date)) + '</span>' +
+        '</div>';
+
+      html += '<p class="post-text">' + linkify(post.text || '') + '</p>';
+
+      if (post.tag || post.app) {
+        html += '<div class="post-tags">';
+        if (post.tag) {
+          html += '<span class="post-tag ' + (TAG_CLASSES[post.tag] || '') + '">' +
+            esc(post.tagLabel || TAG_LABELS[post.tag] || post.tag) + '</span>';
+        }
+        const app = findApp(post.app);
+        if (app) {
+          html += '<a class="post-app" href="' + esc(app.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="post-app-mark" aria-hidden="true">' + esc(app.name.charAt(0)) + '</span>' +
+            esc(app.name) + '</a>';
+        } else if (post.app) {
+          html += '<span class="post-app"><span class="post-app-mark" aria-hidden="true">' +
+            esc(String(post.app).charAt(0).toUpperCase()) + '</span>' + esc(post.app) + '</span>';
+        }
+        html += '</div>';
+      }
+
+      if (post.link) {
+        let linkUrl = post.link;
+        if (!/^https?:\/\//i.test(linkUrl)) {
+          const app = findApp(post.link);
+          linkUrl = app ? app.url : '';
+        }
+        if (linkUrl) {
+          html += '<a class="post-link" href="' + esc(linkUrl) + '" target="_blank" rel="noopener noreferrer">' +
+            esc(post.linkText || 'View on Google Play') + '</a>';
+        }
+      }
+
+      html += '</div>';
+      article.innerHTML = html;
+      postList.appendChild(article);
+    });
+  };
+
+  const setTab = (tab, scrollToFeed) => {
+    if (tab === 'apps') {
+      activeTab = 'apps';
+      const appsSection = document.getElementById('apps');
+      if (appsSection) appsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
-      daysHint.textContent = days + ' days of testing — you’re eligible to leave a review!';
-      daysHint.classList.add('ok');
-    }
-  };
-  daysInput.addEventListener('input', updateDaysHint);
-
-  const showError = msg => {
-    errorEl.textContent = msg;
-    errorEl.hidden = false;
-    successEl.hidden = true;
-  };
-
-  // Review storage
-  const STORAGE_KEY = 'app-promo-feedback';
-  const loadReviews = () => {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
-  };
-  const saveReviews = list => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) { /* ignore */ }
-  };
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    errorEl.hidden = true;
-    successEl.hidden = true;
-
-    const appName = appSelect.value;
-    const days = parseInt(daysInput.value, 10);
-    const text = textInput.value.trim();
-
-    if (!appName) { showError('Please choose which app you tested.'); return; }
-    if (!days || isNaN(days)) { showError('Please enter how many days you tested the app.'); return; }
-    if (days < MIN_TEST_DAYS) {
-      showError('Please test the app for at least 1 week (' + MIN_TEST_DAYS + ' days) before giving feedback. You’ve tested it for ' +
-        days + ' day' + (days === 1 ? '' : 's') + '.');
-      return;
-    }
-    if (!rating) { showError('Please give a star rating out of 5.'); return; }
-    if (text.length < 10) { showError('Please add a little more detail (at least 10 characters).'); return; }
-    if (honestCheck && !honestCheck.checked) {
-      showError('Please confirm you tested the app for at least 1 week and that your review is honest.');
-      return;
+      activeTab = tab;
+      renderPosts();
+      if (scrollToFeed !== false) {
+        const feedEl = document.getElementById('top');
+        if (feedEl) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
-    const items = loadReviews();
-    items.unshift({ app: appName, days: days, rating: rating, text: text, date: new Date().toISOString() });
-    saveReviews(items);
+    const tabKey = activeTab === 'apps' ? 'apps' : activeTab;
+    feedTabs.forEach(t => {
+      const isActive = t.dataset.tab === tabKey;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    sideLinks.forEach(link => link.classList.toggle('active', link.dataset.tab === tabKey));
+    bottomNav.forEach(item => item.classList.toggle('active', item.dataset.tab === tabKey));
+  };
 
-    successEl.textContent = 'Thanks! Your review for ' + appName + ' has been recorded. Keep testing!';
-    successEl.hidden = false;
+  feedTabs.forEach(tab => tab.addEventListener('click', () => setTab(tab.dataset.tab)));
+  sideLinks.forEach(link => link.addEventListener('click', () => setTab(link.dataset.tab)));
+  bottomNav.forEach(item => item.addEventListener('click', () => setTab(item.dataset.tab)));
 
-    form.reset();
-    rating = 0;
-    paintStars(0);
-    updateDaysHint();
-    successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // Scrolling back above the apps section returns the tab to the feed view
+  const feedObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && activeTab === 'apps') {
+        setTab('all', false);
+      }
+    });
+  }, { threshold: 0.05 });
+  const topEl = document.getElementById('top');
+  if (topEl) feedObserver.observe(topEl);
+
+  // Load posts
+  const loadPosts = async () => {
+    try {
+      const res = await fetch('posts.json?v=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+      return list
+        .filter(p => p && (typeof p === 'string' || p.text))
+        .map(p => (typeof p === 'string' ? { text: p } : p));
+    } catch (err) {
+      return [];
+    }
+  };
+
+  loadPosts().then(posts => {
+    allPosts = posts;
+    renderPosts();
   });
+
+  renderPosts();
 })();
