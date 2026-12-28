@@ -14,9 +14,9 @@ A lightweight, mobile-first **Twitter-style feed** for the Dreamers and Doers ap
 - **Simulated live viewer count**: a slim bar at the top of the feed shows "X people online right now" (range 50–200) and drifts every few seconds like a real viewer counter — it's decorative, not real analytics
 - **Replies**: tap the reply icon under a post to open the thread, type and send. Replies are saved in `localStorage` (`dd-feed-state`), so they persist on this device. Replies you add to `posts.json` with `"admin": true` show an **Admin** badge.
 - **Likes** (saved locally) and **Share** (native share sheet / copy link)
-- **Tabs**: All · Releases · Development · News
+- **Tabs**: News (all posts) · Releases
 - Dark theme with orange accent `#FF8049`; light theme for day mode
-- Desktop: 3-column layout. Mobile: single column with the tab filters (All · Releases · Development · News) above the feed
+- Desktop: 3-column layout. Mobile: single column with the tab filters (News · Releases) above the feed
 - No build step, no external runtime dependencies
 
 ## Posting updates
@@ -45,7 +45,7 @@ Edit `posts.json` and add a post to the top of the `posts` array, then commit + 
 | Field | Required | Notes |
 | --- | --- | --- |
 | `text` | Yes | Post body. URLs become links. Line breaks are kept. |
-| `tag` | No | `release` · `dev` · `news` (badge + tab) |
+| `tag` | No | `release` · `news` (badge + tab). `dev` is still styled as a badge but has no tab of its own — show it in the News tab. |
 | `app` | No | App name (case-insensitive, partial match ok) or package name. Shows the **app info card** from `apps.json`. |
 | `pinned` | No | `true` floats the post to the top of the feed with a **Pinned** label. |
 | `date` | No | ISO date/time. Put newest posts first. |

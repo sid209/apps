@@ -10,6 +10,7 @@
 
   const TAG_LABELS = { release: 'Release', dev: 'Development', news: 'News' };
   const TAG_CLASSES = { release: 'is-release', dev: 'is-dev', news: 'is-news' };
+  const TAB_LABELS = { all: 'News', release: 'Releases' };
 
   const ADMIN = { name: 'Dreamers and Doers', handle: '@dreamersanddoers', initial: 'D' };
 
@@ -288,6 +289,7 @@
     postList.innerHTML = '';
 
     // Pinned posts float to the top of the current tab
+    // "all" is shown as the News tab — it contains every post
     const shown = allPosts
       .filter(p => activeTab === 'all' || p.tag === activeTab)
       .slice()
@@ -304,7 +306,7 @@
     if (!shown.length) {
       const end = document.createElement('p');
       end.className = 'feed-end';
-      end.textContent = 'No ' + (TAG_LABELS[activeTab] || '').toLowerCase() + ' updates yet.';
+      end.textContent = 'No ' + (TAB_LABELS[activeTab] || TAG_LABELS[activeTab] || '').toLowerCase() + ' updates yet.';
       postList.appendChild(end);
       return;
     }
