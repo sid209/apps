@@ -47,6 +47,7 @@ Edit `posts.json` and add a post to the top of the `posts` array, then commit + 
 | `text` | Yes | Post body. URLs become links. Line breaks are kept. |
 | `tag` | No | `release` · `dev` · `news` (badge + tab) |
 | `app` | No | App name (case-insensitive, partial match ok) or package name. Shows the **app info card** from `apps.json`. |
+| `pinned` | No | `true` floats the post to the top of the feed with a **Pinned** label. |
 | `date` | No | ISO date/time. Put newest posts first. |
 | `id` | No | Stable id, used to keep likes/replies on the right post. Auto-generated if omitted. |
 | `likes`, `retweets` | No | Starting counts. |

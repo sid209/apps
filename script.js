@@ -287,7 +287,11 @@
     if (!postList) return;
     postList.innerHTML = '';
 
-    const shown = allPosts.filter(p => activeTab === 'all' || p.tag === activeTab);
+    // Pinned posts float to the top of the current tab
+    const shown = allPosts
+      .filter(p => activeTab === 'all' || p.tag === activeTab)
+      .slice()
+      .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
     if (!allPosts.length) {
       if (emptyState) emptyState.hidden = false;
@@ -307,7 +311,7 @@
 
     shown.forEach(post => {
       const article = document.createElement('article');
-      article.className = 'post';
+      article.className = 'post' + (post.pinned ? ' is-pinned' : '');
       article.dataset.post = post._id;
 
       const local = localState[post._id] || {};
@@ -318,6 +322,12 @@
       const repliesOpen = openReplies.has(post._id);
 
       let html = '<div class="post-avatar" aria-hidden="true">D</div><div class="post-body">';
+
+      if (post.pinned) {
+        html += '<div class="post-pinned">' +
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>' +
+          'Pinned</div>';
+      }
 
       html += '<div class="post-meta">' +
         '<span class="post-name">' + esc(ADMIN.name) + '</span>' +

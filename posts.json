@@ -192,10 +192,11 @@
     },
     {
       "id": "app-19",
-      "text": "New on Google Play: Dot Circles\nDot Circles is a fast native Android conversation app.\n\nFree to install. Test it for 7 days, then tell us what you think.",
+      "text": "Dot Circles is live on Google Play. A fast, native Android app with live community forums: jump into discussions on topics you love and connect with people who share your interests.\n\nFree to install. Test it for 7 days, then tell us what you think.",
       "tag": "release",
       "app": "Dot Circles",
-      "date": "2026-12-28T09:00:00",
+      "pinned": true,
+      "date": "2026-12-29T09:00:00",
       "likes": 0,
       "retweets": 0,
       "replies": []
