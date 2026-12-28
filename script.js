@@ -139,7 +139,6 @@
   const emptyState = document.getElementById('empty-state');
   const feedTabs = Array.from(document.querySelectorAll('.feed-tab'));
   const sideLinks = Array.from(document.querySelectorAll('.side-link'));
-  const bottomNav = Array.from(document.querySelectorAll('.bn-item'));
 
   let allPosts = [];
   let activeTab = 'all';
@@ -491,14 +490,12 @@
       t.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
     sideLinks.forEach(link => link.classList.toggle('active', link.dataset.tab === tab));
-    bottomNav.forEach(item => item.classList.toggle('active', item.dataset.tab === tab));
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   feedTabs.forEach(tab => tab.addEventListener('click', () => setTab(tab.dataset.tab)));
   sideLinks.forEach(link => link.addEventListener('click', () => setTab(link.dataset.tab)));
-  bottomNav.forEach(item => item.addEventListener('click', () => setTab(item.dataset.tab)));
 
   /* =======================================================
      BOOT

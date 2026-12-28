@@ -16,7 +16,7 @@ A lightweight, mobile-first **Twitter-style feed** for the Dreamers and Doers ap
 - **Likes** (saved locally) and **Share** (native share sheet / copy link)
 - **Tabs**: All · Releases · Development · News
 - Dark theme with orange accent `#FF8049`; light theme for day mode
-- Desktop: 3-column layout. Mobile: single column with a fixed bottom nav (Feed, Releases, Dev, News)
+- Desktop: 3-column layout. Mobile: single column with the tab filters (All · Releases · Development · News) above the feed
 - No build step, no external runtime dependencies
 
 ## Posting updates

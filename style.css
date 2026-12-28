@@ -964,11 +964,6 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
   font-size: 13px;
 }
 
-/* ===== Mobile bottom nav ===== */
-.bottom-nav {
-  display: none;
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 1020px) {
   .shell {
@@ -1013,51 +1008,6 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
   .app-actions .app-store-link { flex: 1 1 auto; }
   .reply-input { min-height: 44px; }
   .reply-send { min-height: 44px; padding: 8px 18px; }
-
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: var(--nav-bg);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border);
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .bn-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    min-height: 54px;
-    padding: 4px 2px;
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--muted);
-    background: none;
-    border: none;
-    cursor: pointer;
-    transition: color 0.18s ease, transform 0.1s ease;
-  }
-
-  .bn-item:active { transform: scale(0.93); }
-  .bn-item.active { color: var(--accent); }
-
-  .bn-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  body {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
-  }
 
   .feed-end { padding-bottom: 22px; }
   .empty-card { margin: 14px 16px; }
