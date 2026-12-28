@@ -11,6 +11,7 @@ A lightweight, mobile-first **Twitter-style feed** for the Dreamers and Doers ap
   - full store description from Google Play, collapsed to a few lines with **Read more / Show less**
   - **Install on Google Play** and **App details** buttons
 - **Day / night mode**: sun/moon button in the header; saved in `localStorage` (`dd-theme`) and applied before first paint (no flash)
+- **Simulated live viewer count**: a slim bar at the top of the feed shows "X people online right now" (range 50–200) and drifts every few seconds like a real viewer counter — it's decorative, not real analytics
 - **Replies**: tap the reply icon under a post to open the thread, type and send. Replies are saved in `localStorage` (`dd-feed-state`), so they persist on this device. Replies you add to `posts.json` with `"admin": true` show an **Admin** badge.
 - **Likes** (saved locally) and **Share** (native share sheet / copy link)
 - **Tabs**: All · Releases · Development · News

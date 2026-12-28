@@ -39,6 +39,52 @@
   applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
   /* =======================================================
+     SIMULATED LIVE VIEWER COUNT (50–200, drifts over time)
+     ======================================================= */
+  const onlineEl = document.getElementById('online-count');
+
+  const ONLINE_MIN = 50;
+  const ONLINE_MAX = 200;
+
+  if (onlineEl) {
+    let online = ONLINE_MIN + Math.floor(Math.random() * (ONLINE_MAX - ONLINE_MIN + 1));
+    onlineEl.textContent = online;
+
+    const renderOnline = next => {
+      if (next === online) return;
+      online = next;
+      onlineEl.textContent = online;
+      // restart the tick animation on every change
+      onlineEl.classList.remove('tick');
+      void onlineEl.offsetWidth;
+      onlineEl.classList.add('tick');
+    };
+
+    const stepOnline = () => {
+      // Mostly small moves, occasional bigger jumps — like a real viewer count
+      let delta;
+      if (Math.random() < 0.12) {
+        delta = Math.round(6 + Math.random() * 14) * (Math.random() < 0.5 ? -1 : 1);
+      } else {
+        delta = Math.round(Math.random() * 7 - 3);
+        if (delta === 0) delta = Math.random() < 0.5 ? -1 : 1;
+      }
+      let next = online + delta;
+      // Bounce softly off the range edges instead of pinning to them
+      if (next < ONLINE_MIN) next = ONLINE_MIN + Math.floor(Math.random() * 6);
+      if (next > ONLINE_MAX) next = ONLINE_MAX - Math.floor(Math.random() * 6);
+      renderOnline(next);
+      scheduleOnline();
+    };
+
+    const scheduleOnline = () => {
+      setTimeout(stepOnline, 2500 + Math.random() * 3500); // 2.5–6 s
+    };
+
+    scheduleOnline();
+  }
+
+  /* =======================================================
      DATA: apps.json (app info) + posts.json (posts & replies)
      ======================================================= */
   const loadJson = async url => {

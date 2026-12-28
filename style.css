@@ -243,6 +243,59 @@ button {
   border-right: 1px solid var(--border-soft);
 }
 
+/* ===== Online viewer bar ===== */
+.online-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--bg-soft);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  position: relative;
+  flex: none;
+}
+
+.online-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  opacity: 0;
+  animation: online-pulse 2.2s ease-out infinite;
+}
+
+@keyframes online-pulse {
+  0% { transform: scale(0.5); opacity: 0.7; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.online-count {
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+
+.online-count.tick {
+  animation: online-tick 0.4s ease;
+}
+
+@keyframes online-tick {
+  0% { opacity: 0.3; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 .feed-head {
   padding: 16px 20px 14px;
   border-bottom: 1px solid var(--border-soft);
@@ -942,6 +995,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
   .feed-head { padding: 18px 16px 12px; }
   .feed-head h1 { font-size: 22px; }
   .feed-sub { font-size: 13.5px; }
+  .online-bar { padding: 10px 16px; font-size: 12px; }
 
   .feed-tabs { padding: 9px 16px; gap: 6px; }
   .feed-tab { min-height: 38px; padding: 8px 15px; font-size: 13px; }

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23FF8049'/%3E%3Ctext%20x='32'%20y='45'%20font-family='Arial,sans-serif'%20font-size='38'%20font-weight='bold'%20fill='%23ffffff'%20text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
   <title>Dreamers and Doers — Updates</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -69,6 +70,12 @@
 
     <!-- ===== Feed column ===== -->
     <main class="feed" id="top">
+
+      <!-- Simulated live viewer count (50–200) -->
+      <div class="online-bar" id="online-bar" role="status">
+        <span class="online-dot" aria-hidden="true"></span>
+        <span class="online-text"><strong class="online-count" id="online-count">128</strong> people online right now</span>
+      </div>
 
       <header class="feed-head">
         <div class="feed-head-top">
@@ -145,6 +152,6 @@
     </button>
   </nav>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=23"></script>
 </body>
 </html>
